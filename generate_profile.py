@@ -272,6 +272,7 @@ def generate_room_svg(user, repos, commits, langs):
     log_lines = [trunc_esc(line, max_len=55) for line in log_lines]
     
     name = trunc_esc(user.get("name") if user else "", max_len=30, fallback="SAGAR ARYAL")
+    total_lang_bytes = sum(x[1] for x in top_langs) if top_langs else 1
     
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_ROOM}" viewBox="0 0 {CARD_W} {CARD_H_ROOM}" style="background:{BG_DARK}">
   <defs>
@@ -305,9 +306,18 @@ def generate_room_svg(user, repos, commits, langs):
   )}
   <g font-family="monospace" font-size="10" fill="{FG_DIM}">
     {''.join(
-      f'<text x="32" y="{254 + (i//2)*18}" font-weight="600" fill="{FG_MUTED}">{n[:8]}</text>'
-      f'<text x="120" y="{254 + (i//2)*18}" text-anchor="end" fill="{c}">{(v/sum(x[1] for x in top_langs)*100):.0f}%</text>'
-      for i, (n, c, v) in enumerate(zip([n for n,_ in top_langs], lang_colors, [v for _,v in top_langs]))
+      f'<text x="32" y="{254 + row*18}" font-weight="600" fill="{FG_MUTED}">{left_n[:8]}</text>'
+      f'<text x="120" y="{254 + row*18}" text-anchor="end" fill="{left_c}">{(left_v/total_lang_bytes*100):.0f}%</text>'
+      + (f'<text x="220" y="{254 + row*18}" font-weight="600" fill="{FG_MUTED}">{right_n[:8]}</text>'
+         f'<text x="300" y="{254 + row*18}" text-anchor="end" fill="{right_c}">{(right_v/total_lang_bytes*100):.0f}%</text>' if right_n else '')
+      for row, (left_n, left_c, left_v, right_n, right_c, right_v) in enumerate([
+        (top_langs[0][0], lang_colors[0], top_langs[0][1],
+         top_langs[1][0] if len(top_langs) > 1 else None, lang_colors[1] if len(top_langs) > 1 else None, top_langs[1][1] if len(top_langs) > 1 else None),
+        (top_langs[2][0], lang_colors[2], top_langs[2][1],
+         top_langs[3][0] if len(top_langs) > 3 else None, lang_colors[3] if len(top_langs) > 3 else None, top_langs[3][1] if len(top_langs) > 3 else None),
+        (top_langs[4][0], lang_colors[4], top_langs[4][1],
+         top_langs[5][0] if len(top_langs) > 5 else None, lang_colors[5] if len(top_langs) > 5 else None, top_langs[5][1] if len(top_langs) > 5 else None),
+      ])
     )}
   </g>
   
@@ -323,7 +333,7 @@ def generate_room_svg(user, repos, commits, langs):
       f'<text x="280" y="{140 + i*16}" font-family="monospace" font-size="11" fill="{FG_MUTED}">{line}</text>'
       for i, line in enumerate(log_lines)
     )}
-    <text x="280" y="140" font-family="monospace" font-size="11" fill="{ACCENT_GREEN}" class="cursor">_</text>
+    <text x="420" y="140" font-family="monospace" font-size="11" fill="{ACCENT_GREEN}" class="cursor">_</text>
   </g>
   <rect x="420" y="250" width="50" height="10" rx="2" fill="{BORDER}"/>
   <rect x="435" y="260" width="20" height="26" rx="2" fill="{BORDER}"/>
@@ -477,7 +487,7 @@ def generate_projects_svg(repos):
         <rect x="0" y="0" width="378" height="126" rx="10" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
         <g transform="translate(18, 35)">{p["identicon"]}</g>
         <text x="92" y="30" font-family="monospace" font-size="14" font-weight="600" fill="{FG_PRIMARY}">{p["name"]}</text>
-        <text x="92" y="52" font-family="monospace" font-size="11" fill="{FG_MUTED}" width="270">{p["desc"]}</text>
+        <text x="92" y="52" font-family="monospace" font-size="11" fill="{FG_MUTED}">{p["desc"][:80]}</text>
         <g transform="translate(92, 84)">
           <circle cx="6" cy="6" r="6" fill="{p["lang_color"]}"/>
           <text x="18" y="11" font-family="monospace" font-size="10" fill="{FG_MUTED}">{p["lang"]}</text>
