@@ -1,110 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" style="background:#0d1117">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" style="background:#0d1117">
   <defs>
     <style><![CDATA[
-      @keyframes scroll { 0% { transform: translateY(0); } 100% { transform: translateY(-160px); } }
       @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
-      @keyframes drift { 0% { transform: translateX(0); } 100% { transform: translateX(80px); } }
-      @keyframes steam { 0% { transform: translateY(0) scale(1); opacity: 0.8; } 100% { transform: translateY(-40px) scale(0.5); opacity: 0; } }
-      @keyframes floatZ { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
-      .scroll-log { animation: scroll 20s linear infinite; }
+      @keyframes drift { 0% { transform: translateX(0); } 100% { transform: translateX(30px); } }
+      @keyframes steam { 0% { transform: translateY(0) scale(1); opacity: 0.8; } 100% { transform: translateY(-35px) scale(0.5); opacity: 0; } }
+      @keyframes floatZ { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-25px); opacity: 0; } }
       .cursor { animation: blink 1s step-end infinite; }
-      .cloud { animation: drift 30s ease-in-out infinite alternate; }
-      .steam { animation: steam 3s ease-out infinite; }
+      .cloud { animation: drift 25s ease-in-out infinite alternate; }
+      .steam { animation: steam 2.5s ease-out infinite; }
       .z-bubble { animation: floatZ 2s ease-out infinite; }
     ]]></style>
+    <clipPath id="screen-clip">
+      <rect x="267" y="94" width="346" height="140"/>
+    </clipPath>
+    <clipPath id="window-clip">
+      <rect x="675" y="36" width="130" height="130"/>
+    </clipPath>
   </defs>
-  <!-- Floor -->
-  <rect x="0" y="420" width="800" height="80" fill="#0d1117"/>
-  <rect x="0" y="415" width="800" height="5" fill="#21262d"/>
-  <!-- Back wall -->
-  <rect x="0" y="0" width="800" height="420" fill="#161b22"/>
-  <!-- Window -->
-  <g transform="translate(580, 40)">
-    <rect x="0" y="0" width="180" height="140" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
-    <line x1="90" y1="0" x2="90" y2="140" stroke="#30363d" stroke-width="2"/>
-    <line x1="0" y1="70" x2="180" y2="70" stroke="#30363d" stroke-width="2"/>
-    <!-- Clouds -->
-    <g class="cloud" style="transform-origin: 0 0;">
-      <circle cx="20" cy="30" r="15" fill="#2d333b"/>
-      <circle cx="40" cy="25" r="18" fill="#2d333b"/>
-      <circle cx="60" cy="30" r="15" fill="#2d333b"/>
-    </g>
-    <g class="cloud" style="transform-origin: 0 0; animation-delay: -10s;">
-      <circle cx="120" cy="90" r="12" fill="#2d333b"/>
-      <circle cx="140" cy="85" r="15" fill="#2d333b"/>
-      <circle cx="160" cy="90" r="12" fill="#2d333b"/>
-    </g>
+  <rect x="0" y="0" width="840" height="420" fill="#0d1117"/>
+  
+  <!-- LEFT ZONE: Nameplate + Bookshelf + Legend -->
+  <rect x="36" y="28" width="190" height="42" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="131" y="55" text-anchor="middle" font-family="monospace" font-size="14" font-weight="600" fill="#e6edf3">Sagar Aryal</text>
+  
+  <rect x="32" y="232" width="196" height="8" rx="2" fill="#30363d"/>
+  <rect x="40" y="125" width="22" height="107" rx="2" fill="#da5b0b"/><rect x="68" y="112" width="22" height="120" rx="2" fill="#3178c6"/><rect x="96" y="147" width="22" height="85" rx="2" fill="#e34c26"/><rect x="124" y="148" width="22" height="84" rx="2" fill="#3776ab"/><rect x="152" y="126" width="22" height="106" rx="2" fill="#1572b6"/><rect x="180" y="162" width="22" height="70" rx="2" fill="#58a6ff"/>
+  <g font-family="monospace" font-size="10" fill="#6e7681">
+    <text x="32" y="254" font-weight="600" fill="#8b949e">Jupyter </text><text x="120" y="254" text-anchor="end" fill="#da5b0b">64%</text><text x="32" y="254" font-weight="600" fill="#8b949e">TypeScri</text><text x="120" y="254" text-anchor="end" fill="#3178c6">17%</text><text x="32" y="272" font-weight="600" fill="#8b949e">HTML</text><text x="120" y="272" text-anchor="end" fill="#e34c26">11%</text><text x="32" y="272" font-weight="600" fill="#8b949e">Python</text><text x="120" y="272" text-anchor="end" fill="#3776ab">5%</text><text x="32" y="290" font-weight="600" fill="#8b949e">CSS</text><text x="120" y="290" text-anchor="end" fill="#1572b6">2%</text><text x="32" y="290" font-weight="600" fill="#8b949e">TeX</text><text x="120" y="290" text-anchor="end" fill="#58a6ff">1%</text>
   </g>
-  <!-- Desk -->
-  <rect x="100" y="340" width="500" height="40" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
-  <rect x="100" y="380" width="500" height="40" fill="#1c2128"/>
-  <!-- Monitor -->
-  <rect x="180" y="180" width="320" height="160" fill="#0d1117" stroke="#30363d" stroke-width="2" rx="4"/>
-  <rect x="185" y="185" width="310" height="150" fill="#0d1117"/>
-  <!-- Git log on monitor -->
-  <g transform="translate(195, 195)">
-    <rect x="0" y="0" width="290" height="130" fill="#0d1117"/>
-    <g class="scroll-log">
-      <text x="10" y="20" font-family="monospace" font-size="11" fill="#8b949e">feat: add road resilience model</text><text x="10" y="36" font-family="monospace" font-size="11" fill="#8b949e">fix: ppo training stability</text><text x="10" y="52" font-family="monospace" font-size="11" fill="#8b949e">refactor: neetcode solutions</text><text x="10" y="68" font-family="monospace" font-size="11" fill="#8b949e">chore: update signal desk</text><text x="10" y="84" font-family="monospace" font-size="11" fill="#8b949e">docs: add architecture diagram</text><text x="10" y="100" font-family="monospace" font-size="11" fill="#8b949e">test: add integration tests</text><text x="10" y="116" font-family="monospace" font-size="11" fill="#8b949e">perf: optimize inference</text><text x="10" y="132" font-family="monospace" font-size="11" fill="#8b949e">ci: add workflow</text>
-    </g>
-    <text x="10" y="148" font-family="monospace" font-size="11" fill="#3fb950">
-      <tspan class="cursor">▋</tspan>
-    </text>
+  
+  <!-- CENTER MONITOR -->
+  <rect x="255" y="82" width="370" height="168" rx="8" fill="#1c2128" stroke="#30363d" stroke-width="2"/>
+  <rect x="267" y="94" width="346" height="140" rx="4" fill="#0d1117"/>
+  <g clip-path="url(#screen-clip)">
+    <circle cx="277" cy="104" r="6" fill="#ff5f56"/>
+    <circle cx="293" cy="104" r="6" fill="#ffbd2e"/>
+    <circle cx="309" cy="104" r="6" fill="#27c93f"/>
+    <text x="280" y="122" font-family="monospace" font-size="11" fill="#8b949e">▶ git log --oneline -8</text>
+    <text x="280" y="140" font-family="monospace" font-size="11" fill="#8b949e">feat: add road resilience model</text><text x="280" y="156" font-family="monospace" font-size="11" fill="#8b949e">fix: ppo training stability</text><text x="280" y="172" font-family="monospace" font-size="11" fill="#8b949e">refactor: neetcode solutions</text><text x="280" y="188" font-family="monospace" font-size="11" fill="#8b949e">chore: update signal desk</text><text x="280" y="204" font-family="monospace" font-size="11" fill="#8b949e">docs: add architecture diagram</text><text x="280" y="220" font-family="monospace" font-size="11" fill="#8b949e">test: add integration tests</text><text x="280" y="236" font-family="monospace" font-size="11" fill="#8b949e">perf: optimize inference</text><text x="280" y="252" font-family="monospace" font-size="11" fill="#8b949e">ci: add workflow</text>
+    <text x="280" y="140" font-family="monospace" font-size="11" fill="#3fb950" class="cursor">_</text>
   </g>
-  <!-- Monitor stand -->
-  <rect x="315" y="340" width="50" height="10" fill="#30363d"/>
-  <rect x="330" y="350" width="20" height="30" fill="#30363d"/>
-  <!-- Mug with steam -->
-  <g transform="translate(420, 300)">
-    <path d="M0,0 h60 v40 h-60 z" fill="none" stroke="#30363d" stroke-width="2"/>
-    <path d="M60,5 q15,0 15,15 q0,15 -15,15" fill="none" stroke="#30363d" stroke-width="2"/>
+  <rect x="420" y="250" width="50" height="10" rx="2" fill="#30363d"/>
+  <rect x="435" y="260" width="20" height="26" rx="2" fill="#30363d"/>
+  
+  <!-- RIGHT DESK ACCESSORIES -->
+  <rect x="235" y="286" width="445" height="34" rx="4" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <rect x="235" y="320" width="445" height="30" fill="#1c2128"/>
+  <g transform="translate(576, 263)">
+    <path d="M0,0 h60 v40 h-60 z" fill="none" stroke="#30363d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M60,5 q15,0 15,15 q0,15 -15,15" fill="none" stroke="#30363d" stroke-width="2" stroke-linecap="round"/>
     <g class="steam">
-      <path d="M20,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M20,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
-    <g class="steam" style="animation-delay: -1s;">
-      <path d="M30,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="steam" style="animation-delay: -0.8s;">
+      <path d="M30,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
-    <g class="steam" style="animation-delay: -2s;">
-      <path d="M40,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="steam" style="animation-delay: -1.6s;">
+      <path d="M40,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
   </g>
-  <!-- Sleeping cat -->
-  <g transform="translate(550, 330)">
-    <!-- Body -->
-    <ellipse cx="30" cy="20" rx="35" ry="20" fill="#ff8800"/>
-    <!-- Head -->
-    <ellipse cx="65" cy="5" rx="18" ry="16" fill="#ff8800"/>
-    <!-- Ears -->
-    <polygon points="55,-5 60,-25 65,-5" fill="#ff8800"/>
-    <polygon points="70,-5 75,-25 80,-5" fill="#ff8800"/>
-    <!-- Closed eyes -->
-    <line x1="58" y1="5" x2="64" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
-    <line x1="70" y1="5" x2="76" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
-    <!-- Z bubbles -->
-    <g class="z-bubble" transform="translate(85, -10)">
-      <text x="0" y="0" font-family="monospace" font-size="14" fill="#8b949e" font-weight="bold">Z</text>
+  <g transform="translate(634, 276)">
+    <ellipse cx="25" cy="15" rx="30" ry="16" fill="#ff8800"/>
+    <ellipse cx="55" cy="0" rx="15" ry="13" fill="#ff8800"/>
+    <polygon points="45,-10 50,-30 55,-10" fill="#ff8800"/>
+    <polygon points="60,-10 65,-30 70,-10" fill="#ff8800"/>
+    <line x1="48" y1="0" x2="54" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <line x1="60" y1="0" x2="66" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <g class="z-bubble" transform="translate(72, -8)">
+      <text x="0" y="0" font-family="monospace" font-size="12" fill="#8b949e" font-weight="bold">z</text>
     </g>
-    <g class="z-bubble" style="animation-delay: -0.7s;" transform="translate(95, -25)">
-      <text x="0" y="0" font-family="monospace" font-size="12" fill="#8b949e" font-weight="bold">Z</text>
+    <g class="z-bubble" style="animation-delay: -0.7s;" transform="translate(80, -20)">
+      <text x="0" y="0" font-family="monospace" font-size="10" fill="#8b949e" font-weight="bold">z</text>
     </g>
-    <g class="z-bubble" style="animation-delay: -1.4s;" transform="translate(105, -40)">
-      <text x="0" y="0" font-family="monospace" font-size="10" fill="#8b949e" font-weight="bold">Z</text>
+    <g class="z-bubble" style="animation-delay: -1.4s;" transform="translate(88, -32)">
+      <text x="0" y="0" font-family="monospace" font-size="9" fill="#8b949e" font-weight="bold">Z</text>
     </g>
-    <!-- Tail -->
-    <path d="M-5,20 q-15,0 -15,-15 q0,-15 15,-15" fill="none" stroke="#ff8800" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-5,15 q-12,0 -12,-12 q0,-12 12,-12" fill="none" stroke="#ff8800" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- Wall plaque -->
-  <g transform="translate(100, 100)">
-    <rect x="0" y="0" width="200" height="50" rx="4" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
-    <text x="100" y="32" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#e6edf3">SAGAR ARYAL</text>
+  
+  <!-- TOP-RIGHT WINDOW -->
+  <rect x="675" y="36" width="130" height="130" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="740" y1="36" x2="740" y2="166" stroke="#30363d" stroke-width="1"/>
+  <line x1="675" y1="101" x2="805" y2="101" stroke="#30363d" stroke-width="1"/>
+  <g clip-path="url(#window-clip)">
+    <circle cx="723" cy="90" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="740" cy="123" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="685" cy="89" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="743" cy="93" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="744" cy="99" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="722" cy="90" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="766" cy="118" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="696" cy="73" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="714" cy="72" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="705" cy="109" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="739" cy="134" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="765" cy="53" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="762" cy="110" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="725" cy="61" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="786" cy="147" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="790" cy="100" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="753" cy="90" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="696" cy="136" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="762" cy="125" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="790" cy="96" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="777" cy="100" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="719" cy="142" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="728" cy="141" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="688" cy="98" r="1.5" fill="#8b949e" opacity="0.4"/><circle cx="705" cy="88" r="1.5" fill="#8b949e" opacity="0.4"/>
+    <g class="cloud" style="transform-origin: 0 0;">
+      <circle cx="695" cy="60" r="14" fill="#2d333b"/>
+      <circle cx="715" cy="55" r="17" fill="#2d333b"/>
+      <circle cx="735" cy="60" r="14" fill="#2d333b"/>
+    </g>
+    <g class="cloud" style="transform-origin: 0 0; animation-delay: -8s;">
+      <circle cx="710" cy="115" r="12" fill="#2d333b"/>
+      <circle cx="730" cy="110" r="15" fill="#2d333b"/>
+      <circle cx="750" cy="115" r="12" fill="#2d333b"/>
+    </g>
   </g>
-  <!-- Bookshelf with language-colored books -->
-  <g transform="translate(50, 180)">
-    <rect x="0" y="0" width="30" height="122" fill="#da5b0b" rx="2"/><text x="15" y="142" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 15 142)">Jupyter </text><rect x="35" y="0" width="30" height="98" fill="#3178c6" rx="2"/><text x="50" y="118" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 50 118)">TypeScri</text><rect x="70" y="0" width="30" height="109" fill="#e34c26" rx="2"/><text x="85" y="129" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 85 129)">HTML</text><rect x="105" y="0" width="30" height="85" fill="#3776ab" rx="2"/><text x="120" y="105" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 120 105)">Python</text><rect x="140" y="0" width="30" height="80" fill="#1572b6" rx="2"/><text x="155" y="100" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 155 100)">CSS</text><rect x="175" y="0" width="30" height="90" fill="#58a6ff" rx="2"/><text x="190" y="110" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 190 110)">TeX</text>
-  </g>
-  <!-- Keyboard -->
-  <rect x="200" y="390" width="280" height="15" rx="2" fill="#1c2128" stroke="#30363d" stroke-width="0.5"/>
-  <!-- Chair -->
-  <rect x="280" y="390" width="80" height="50" fill="#1c2128"/>
-  <rect x="290" y="340" width="60" height="50" fill="#1c2128"/>
+  
+  <rect x="270" y="360" width="300" height="14" rx="2" fill="#1c2128" stroke="#30363d" stroke-width="0.5"/>
+  <rect x="380" y="360" width="80" height="50" fill="#1c2128"/>
+  <rect x="390" y="320" width="60" height="40" fill="#1c2128"/>
 </svg>

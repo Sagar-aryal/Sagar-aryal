@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 Zero-dependency GitHub profile generator for Sagar-aryal.
-Uses only Python 3.12 standard library: urllib.request, json, os, datetime, hashlib.
+Uses only Python 3.12 standard library: urllib.request, json, os, datetime, hashlib, html.
 """
 import os
 import json
 import hashlib
+import html
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -26,11 +27,14 @@ FEATURED_REPOS = [
     "signaldesk-india",
 ]
 
-# Color palette
+# Color palette (GitHub Dark)
 BG_DARK = "#0d1117"
 BG_CARD = "#161b22"
+BG_TERMINAL = "#0d1117"
+BORDER = "#30363d"
 FG_PRIMARY = "#e6edf3"
 FG_MUTED = "#8b949e"
+FG_DIM = "#6e7681"
 ACCENT_GREEN = "#3fb950"
 ACCENT_BLUE = "#58a6ff"
 ACCENT_ORANGE = "#d29922"
@@ -38,22 +42,41 @@ ACCENT_RED = "#f85149"
 ACCENT_PURPLE = "#a371f7"
 
 LANG_COLORS = {
-    "Python": "#3776ab",
-    "JavaScript": "#f1e05a",
-    "TypeScript": "#3178c6",
-    "Rust": "#dea584",
-    "Go": "#00add8",
-    "C++": "#f34b7d",
-    "C": "#555555",
-    "Java": "#b07219",
-    "HTML": "#e34c26",
-    "CSS": "#1572b6",
-    "Shell": "#89e051",
-    "Dockerfile": "#384d54",
-    "Jupyter Notebook": "#da5b0b",
-    "Vue": "#42b883",
+    "Python": "#3776ab", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
+    "Rust": "#dea584", "Go": "#00add8", "C++": "#f34b7d", "C": "#555555",
+    "Java": "#b07219", "HTML": "#e34c26", "CSS": "#1572b6", "Shell": "#89e051",
+    "Dockerfile": "#384d54", "Jupyter Notebook": "#da5b0b", "Vue": "#42b883",
     "Svelte": "#ff3e00",
 }
+
+CARD_W = 840
+CARD_H_ROOM = 420
+CARD_H_ABOUT = 220
+CARD_H_PROJECTS = 340
+CARD_H_ACTIVITY = 260
+
+# ============ NULL-SAFE XML-ESCAPED DATA LAYER ============
+def trunc_esc(val, max_len=80, fallback=""):
+    """Normalize None/whitespace to fallback, truncate with …, then HTML-escape."""
+    if val is None:
+        return fallback
+    s = str(val).strip()
+    if not s:
+        return fallback
+    if len(s) > max_len:
+        s = s[:max_len-1] + "…"
+    return html.escape(s, quote=True)
+
+def trunc_esc_desc(val, max_len=100, fallback=""):
+    """For descriptions - slightly longer, no fallback by default."""
+    if val is None:
+        return fallback
+    s = str(val).strip()
+    if not s:
+        return fallback
+    if len(s) > max_len:
+        s = s[:max_len-1] + "…"
+    return html.escape(s, quote=True)
 
 # ============ HTTP HELPERS ============
 def http_get(url, headers=None):
@@ -85,10 +108,10 @@ def http_post(url, data, headers=None):
 def fetch_user():
     user = http_get(f"{API_BASE}/users/{OWNER}")
     if user:
-        user["name"] = user.get("name") or ""
-        user["location"] = user.get("location") or ""
-        user["company"] = user.get("company") or ""
-        user["bio"] = user.get("bio") or ""
+        user["name"] = trunc_esc(user.get("name"))
+        user["location"] = trunc_esc(user.get("location"))
+        user["company"] = trunc_esc(user.get("company"))
+        user["bio"] = trunc_esc(user.get("bio"), max_len=160, fallback="Full-stack developer • ML enthusiast • Open source contributor")
     return user
 
 def fetch_repos():
@@ -99,8 +122,8 @@ def fetch_repos():
         if not data:
             break
         for r in data:
-            r["description"] = r.get("description") or ""
-            r["language"] = r.get("language") or ""
+            r["description"] = trunc_esc_desc(r.get("description"))
+            r["language"] = trunc_esc(r.get("language"))
         repos.extend(data)
         if len(data) < 100:
             break
@@ -203,16 +226,18 @@ def get_fallback_data():
             "login": OWNER,
             "name": "Sagar Aryal",
             "bio": "Full-stack developer • ML enthusiast • Open source contributor",
+            "location": "Kathmandu, Nepal",
+            "company": "",
             "public_repos": 12,
             "followers": 0,
             "following": 0,
         },
         "repos": [
-            {"name": "kathmandu-road-resilience", "description": "Road resilience modeling for Kathmandu using ML", "stargazers_count": 5, "fork": False, "language": "Python"},
-            {"name": "lunar-lander-ppo", "description": "PPO agent for Lunar Lander environment", "stargazers_count": 8, "fork": False, "language": "Python"},
-            {"name": "neetcode-submissions", "description": "NeetCode problem solutions in Python", "stargazers_count": 3, "fork": False, "language": "Python"},
-            {"name": "signaldesk-india", "description": "India signal desk dashboard", "stargazers_count": 2, "fork": False, "language": "TypeScript"},
-            {"name": "other-repo-1", "description": "Utility scripts", "stargazers_count": 1, "fork": False, "language": "Python"},
+            {"name": "kathmandu-road-resilience", "description": "Spectral graph analysis of central Kathmandu's road network. Models targeted bottleneck collapse and uses Fiedler optimization.", "stargazers_count": 5, "forks_count": 1, "fork": False, "language": "Jupyter Notebook"},
+            {"name": "lunar-lander-ppo", "description": "Autonomous rocket-landing RL agent trained with Proximal Policy Optimization (PPO) and custom 60 FPS telemetry rendering.", "stargazers_count": 8, "forks_count": 2, "fork": False, "language": "Jupyter Notebook"},
+            {"name": "neetcode-submissions", "description": "My NeetCode.io problem submissions in Python.", "stargazers_count": 3, "forks_count": 0, "fork": False, "language": "Python"},
+            {"name": "signaldesk-india", "description": "India signal desk dashboard with real-time data.", "stargazers_count": 2, "forks_count": 0, "fork": False, "language": "TypeScript"},
+            {"name": "other-repo-1", "description": "Utility scripts.", "stargazers_count": 1, "forks_count": 0, "fork": False, "language": "Python"},
         ],
         "commits": [
             "kathmandu-road-resilience: feat: add road resilience model",
@@ -224,9 +249,7 @@ def get_fallback_data():
             "neetcode-submissions: perf: optimize inference",
             "signaldesk-india: ci: add workflow",
         ],
-        "contrib_data": {
-            "weeks": [],
-        },
+        "contrib_data": {"weeks": []},
         "streaks": (3, 14, 42),
         "langs": {"Python": 45000, "TypeScript": 12000, "JavaScript": 8000, "HTML": 3000, "CSS": 2000},
     }
@@ -246,181 +269,189 @@ def generate_room_svg(user, repos, commits, langs):
         "perf: optimize inference",
         "ci: add workflow",
     ]
+    log_lines = [trunc_esc(line, max_len=55) for line in log_lines]
     
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" style="background:{BG_DARK}">
+    name = trunc_esc(user.get("name") if user else "", max_len=30, fallback="SAGAR ARYAL")
+    
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_ROOM}" viewBox="0 0 {CARD_W} {CARD_H_ROOM}" style="background:{BG_DARK}">
   <defs>
     <style><![CDATA[
-      @keyframes scroll {{ 0% {{ transform: translateY(0); }} 100% {{ transform: translateY(-160px); }} }}
       @keyframes blink {{ 0%,50% {{ opacity: 1; }} 51%,100% {{ opacity: 0; }} }}
-      @keyframes drift {{ 0% {{ transform: translateX(0); }} 100% {{ transform: translateX(80px); }} }}
-      @keyframes steam {{ 0% {{ transform: translateY(0) scale(1); opacity: 0.8; }} 100% {{ transform: translateY(-40px) scale(0.5); opacity: 0; }} }}
-      @keyframes floatZ {{ 0% {{ transform: translateY(0); opacity: 1; }} 100% {{ transform: translateY(-30px); opacity: 0; }} }}
-      .scroll-log {{ animation: scroll 20s linear infinite; }}
+      @keyframes drift {{ 0% {{ transform: translateX(0); }} 100% {{ transform: translateX(30px); }} }}
+      @keyframes steam {{ 0% {{ transform: translateY(0) scale(1); opacity: 0.8; }} 100% {{ transform: translateY(-35px) scale(0.5); opacity: 0; }} }}
+      @keyframes floatZ {{ 0% {{ transform: translateY(0); opacity: 1; }} 100% {{ transform: translateY(-25px); opacity: 0; }} }}
       .cursor {{ animation: blink 1s step-end infinite; }}
-      .cloud {{ animation: drift 30s ease-in-out infinite alternate; }}
-      .steam {{ animation: steam 3s ease-out infinite; }}
+      .cloud {{ animation: drift 25s ease-in-out infinite alternate; }}
+      .steam {{ animation: steam 2.5s ease-out infinite; }}
       .z-bubble {{ animation: floatZ 2s ease-out infinite; }}
     ]]></style>
+    <clipPath id="screen-clip">
+      <rect x="267" y="94" width="346" height="140"/>
+    </clipPath>
+    <clipPath id="window-clip">
+      <rect x="675" y="36" width="130" height="130"/>
+    </clipPath>
   </defs>
-  <!-- Floor -->
-  <rect x="0" y="420" width="800" height="80" fill="#0d1117"/>
-  <rect x="0" y="415" width="800" height="5" fill="#21262d"/>
-  <!-- Back wall -->
-  <rect x="0" y="0" width="800" height="420" fill="#161b22"/>
-  <!-- Window -->
-  <g transform="translate(580, 40)">
-    <rect x="0" y="0" width="180" height="140" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
-    <line x1="90" y1="0" x2="90" y2="140" stroke="#30363d" stroke-width="2"/>
-    <line x1="0" y1="70" x2="180" y2="70" stroke="#30363d" stroke-width="2"/>
-    <!-- Clouds -->
-    <g class="cloud" style="transform-origin: 0 0;">
-      <circle cx="20" cy="30" r="15" fill="#2d333b"/>
-      <circle cx="40" cy="25" r="18" fill="#2d333b"/>
-      <circle cx="60" cy="30" r="15" fill="#2d333b"/>
-    </g>
-    <g class="cloud" style="transform-origin: 0 0; animation-delay: -10s;">
-      <circle cx="120" cy="90" r="12" fill="#2d333b"/>
-      <circle cx="140" cy="85" r="15" fill="#2d333b"/>
-      <circle cx="160" cy="90" r="12" fill="#2d333b"/>
-    </g>
+  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_ROOM}" fill="{BG_DARK}"/>
+  
+  <!-- LEFT ZONE: Nameplate + Bookshelf + Legend -->
+  <rect x="36" y="28" width="190" height="42" rx="6" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
+  <text x="131" y="55" text-anchor="middle" font-family="monospace" font-size="14" font-weight="600" fill="{FG_PRIMARY}">{name}</text>
+  
+  <rect x="32" y="232" width="196" height="8" rx="2" fill="{BORDER}"/>
+  {''.join(
+    f'<rect x="{40 + i*28}" y="{232 - min(125, 40 + (hash(n) % 85))}" width="22" height="{min(125, 40 + (hash(n) % 85))}" rx="2" fill="{c}"/>'
+    for i, (n, c) in enumerate(zip([n for n,_ in top_langs], lang_colors))
+  )}
+  <g font-family="monospace" font-size="10" fill="{FG_DIM}">
+    {''.join(
+      f'<text x="32" y="{254 + (i//2)*18}" font-weight="600" fill="{FG_MUTED}">{n[:8]}</text>'
+      f'<text x="120" y="{254 + (i//2)*18}" text-anchor="end" fill="{c}">{(v/sum(x[1] for x in top_langs)*100):.0f}%</text>'
+      for i, (n, c, v) in enumerate(zip([n for n,_ in top_langs], lang_colors, [v for _,v in top_langs]))
+    )}
   </g>
-  <!-- Desk -->
-  <rect x="100" y="340" width="500" height="40" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
-  <rect x="100" y="380" width="500" height="40" fill="#1c2128"/>
-  <!-- Monitor -->
-  <rect x="180" y="180" width="320" height="160" fill="#0d1117" stroke="#30363d" stroke-width="2" rx="4"/>
-  <rect x="185" y="185" width="310" height="150" fill="#0d1117"/>
-  <!-- Git log on monitor -->
-  <g transform="translate(195, 195)">
-    <rect x="0" y="0" width="290" height="130" fill="#0d1117"/>
-    <g class="scroll-log">
-      {''.join(f'<text x="10" y="{20+i*16}" font-family="monospace" font-size="11" fill="#8b949e">{line[:45]}</text>' for i, line in enumerate(log_lines))}
-    </g>
-    <text x="10" y="{20+len(log_lines)*16}" font-family="monospace" font-size="11" fill="#3fb950">
-      <tspan class="cursor">▋</tspan>
-    </text>
+  
+  <!-- CENTER MONITOR -->
+  <rect x="255" y="82" width="370" height="168" rx="8" fill="#1c2128" stroke="{BORDER}" stroke-width="2"/>
+  <rect x="267" y="94" width="346" height="140" rx="4" fill="{BG_TERMINAL}"/>
+  <g clip-path="url(#screen-clip)">
+    <circle cx="277" cy="104" r="6" fill="#ff5f56"/>
+    <circle cx="293" cy="104" r="6" fill="#ffbd2e"/>
+    <circle cx="309" cy="104" r="6" fill="#27c93f"/>
+    <text x="280" y="122" font-family="monospace" font-size="11" fill="{FG_MUTED}">▶ git log --oneline -8</text>
+    {''.join(
+      f'<text x="280" y="{140 + i*16}" font-family="monospace" font-size="11" fill="{FG_MUTED}">{line}</text>'
+      for i, line in enumerate(log_lines)
+    )}
+    <text x="280" y="140" font-family="monospace" font-size="11" fill="{ACCENT_GREEN}" class="cursor">_</text>
   </g>
-  <!-- Monitor stand -->
-  <rect x="315" y="340" width="50" height="10" fill="#30363d"/>
-  <rect x="330" y="350" width="20" height="30" fill="#30363d"/>
-  <!-- Mug with steam -->
-  <g transform="translate(420, 300)">
-    <path d="M0,0 h60 v40 h-60 z" fill="none" stroke="#30363d" stroke-width="2"/>
-    <path d="M60,5 q15,0 15,15 q0,15 -15,15" fill="none" stroke="#30363d" stroke-width="2"/>
+  <rect x="420" y="250" width="50" height="10" rx="2" fill="{BORDER}"/>
+  <rect x="435" y="260" width="20" height="26" rx="2" fill="{BORDER}"/>
+  
+  <!-- RIGHT DESK ACCESSORIES -->
+  <rect x="235" y="286" width="445" height="34" rx="4" fill="#1c2128" stroke="{BORDER}" stroke-width="1"/>
+  <rect x="235" y="320" width="445" height="30" fill="#1c2128"/>
+  <g transform="translate(576, 263)">
+    <path d="M0,0 h60 v40 h-60 z" fill="none" stroke="{BORDER}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M60,5 q15,0 15,15 q0,15 -15,15" fill="none" stroke="{BORDER}" stroke-width="2" stroke-linecap="round"/>
     <g class="steam">
-      <path d="M20,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M20,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="{FG_MUTED}" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
-    <g class="steam" style="animation-delay: -1s;">
-      <path d="M30,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="steam" style="animation-delay: -0.8s;">
+      <path d="M30,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="{FG_MUTED}" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
-    <g class="steam" style="animation-delay: -2s;">
-      <path d="M40,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    <g class="steam" style="animation-delay: -1.6s;">
+      <path d="M40,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="{FG_MUTED}" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     </g>
   </g>
-  <!-- Sleeping cat -->
-  <g transform="translate(550, 330)">
-    <!-- Body -->
-    <ellipse cx="30" cy="20" rx="35" ry="20" fill="#ff8800"/>
-    <!-- Head -->
-    <ellipse cx="65" cy="5" rx="18" ry="16" fill="#ff8800"/>
-    <!-- Ears -->
-    <polygon points="55,-5 60,-25 65,-5" fill="#ff8800"/>
-    <polygon points="70,-5 75,-25 80,-5" fill="#ff8800"/>
-    <!-- Closed eyes -->
-    <line x1="58" y1="5" x2="64" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
-    <line x1="70" y1="5" x2="76" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
-    <!-- Z bubbles -->
-    <g class="z-bubble" transform="translate(85, -10)">
-      <text x="0" y="0" font-family="monospace" font-size="14" fill="#8b949e" font-weight="bold">Z</text>
+  <g transform="translate(634, 276)">
+    <ellipse cx="25" cy="15" rx="30" ry="16" fill="#ff8800"/>
+    <ellipse cx="55" cy="0" rx="15" ry="13" fill="#ff8800"/>
+    <polygon points="45,-10 50,-30 55,-10" fill="#ff8800"/>
+    <polygon points="60,-10 65,-30 70,-10" fill="#ff8800"/>
+    <line x1="48" y1="0" x2="54" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <line x1="60" y1="0" x2="66" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <g class="z-bubble" transform="translate(72, -8)">
+      <text x="0" y="0" font-family="monospace" font-size="12" fill="{FG_MUTED}" font-weight="bold">z</text>
     </g>
-    <g class="z-bubble" style="animation-delay: -0.7s;" transform="translate(95, -25)">
-      <text x="0" y="0" font-family="monospace" font-size="12" fill="#8b949e" font-weight="bold">Z</text>
+    <g class="z-bubble" style="animation-delay: -0.7s;" transform="translate(80, -20)">
+      <text x="0" y="0" font-family="monospace" font-size="10" fill="{FG_MUTED}" font-weight="bold">z</text>
     </g>
-    <g class="z-bubble" style="animation-delay: -1.4s;" transform="translate(105, -40)">
-      <text x="0" y="0" font-family="monospace" font-size="10" fill="#8b949e" font-weight="bold">Z</text>
+    <g class="z-bubble" style="animation-delay: -1.4s;" transform="translate(88, -32)">
+      <text x="0" y="0" font-family="monospace" font-size="9" fill="{FG_MUTED}" font-weight="bold">Z</text>
     </g>
-    <!-- Tail -->
-    <path d="M-5,20 q-15,0 -15,-15 q0,-15 15,-15" fill="none" stroke="#ff8800" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-5,15 q-12,0 -12,-12 q0,-12 12,-12" fill="none" stroke="#ff8800" stroke-width="5" stroke-linecap="round"/>
   </g>
-  <!-- Wall plaque -->
-  <g transform="translate(100, 100)">
-    <rect x="0" y="0" width="200" height="50" rx="4" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
-    <text x="100" y="32" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#e6edf3">SAGAR ARYAL</text>
+  
+  <!-- TOP-RIGHT WINDOW -->
+  <rect x="675" y="36" width="130" height="130" rx="4" fill="#0d1117" stroke="{BORDER}" stroke-width="1.5"/>
+  <line x1="740" y1="36" x2="740" y2="166" stroke="{BORDER}" stroke-width="1"/>
+  <line x1="675" y1="101" x2="805" y2="101" stroke="{BORDER}" stroke-width="1"/>
+  <g clip-path="url(#window-clip)">
+    {''.join(
+      f'<circle cx="{675 + (hash(f"star{i}") % 110) + 10}" cy="{36 + (hash(f"star{i}2") % 110) + 10}" r="1.5" fill="{FG_MUTED}" opacity="0.4"/>'
+      for i in range(25)
+    )}
+    <g class="cloud" style="transform-origin: 0 0;">
+      <circle cx="695" cy="60" r="14" fill="#2d333b"/>
+      <circle cx="715" cy="55" r="17" fill="#2d333b"/>
+      <circle cx="735" cy="60" r="14" fill="#2d333b"/>
+    </g>
+    <g class="cloud" style="transform-origin: 0 0; animation-delay: -8s;">
+      <circle cx="710" cy="115" r="12" fill="#2d333b"/>
+      <circle cx="730" cy="110" r="15" fill="#2d333b"/>
+      <circle cx="750" cy="115" r="12" fill="#2d333b"/>
+    </g>
   </g>
-  <!-- Bookshelf with language-colored books -->
-  <g transform="translate(50, 180)">
-    {''.join(f'<rect x="{i*35}" y="0" width="30" height="{80+hash(n)%60}" fill="{c}" rx="2"/><text x="{i*35+15}" y="{100+hash(n)%60}" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 {i*35+15} {100+hash(n)%60})">{n[:8]}</text>' for i, (n, c) in enumerate(zip([n for n,_ in top_langs], lang_colors)))}
-  </g>
-  <!-- Keyboard -->
-  <rect x="200" y="390" width="280" height="15" rx="2" fill="#1c2128" stroke="#30363d" stroke-width="0.5"/>
-  <!-- Chair -->
-  <rect x="280" y="390" width="80" height="50" fill="#1c2128"/>
-  <rect x="290" y="340" width="60" height="50" fill="#1c2128"/>
+  
+  <rect x="270" y="360" width="300" height="14" rx="2" fill="#1c2128" stroke="{BORDER}" stroke-width="0.5"/>
+  <rect x="380" y="360" width="80" height="50" fill="#1c2128"/>
+  <rect x="390" y="320" width="60" height="40" fill="#1c2128"/>
 </svg>'''
 
 def generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_streak):
-    bio = (user.get("bio") or "") if user else ""
+    bio = trunc_esc(user.get("bio") if user else "", max_len=160, fallback="Full-stack developer • ML enthusiast • Open source contributor")
+    name = trunc_esc(user.get("name") if user else "", max_len=30, fallback="Sagar Aryal")
+    location = trunc_esc(user.get("location") if user else "", max_len=40)
     avatar_svg = identicon_svg(OWNER, 96)
     
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" style="background:{BG_DARK}">
+    bio_line1 = bio[:78]
+    bio_line2 = bio[78:] if len(bio) > 78 else ""
+    
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_ABOUT}" viewBox="0 0 {CARD_W} {CARD_H_ABOUT}" style="background:{BG_DARK}">
   <defs>
     <style><![CDATA[
-      @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.5; }} }}
+      @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.55; }} }}
       .metric-value {{ animation: pulse 3s ease-in-out infinite; }}
     ]]></style>
   </defs>
-  <!-- Card background -->
-  <rect x="0" y="0" width="700" height="220" rx="8" fill="{BG_CARD}" stroke="#30363d" stroke-width="1"/>
-  <!-- Header -->
-  <text x="20" y="35" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_GREEN}">> ABOUT</text>
-  <line x1="20" y1="42" x2="680" y2="42" stroke="#30363d" stroke-width="1"/>
-  <!-- Avatar -->
-  <g transform="translate(20, 60)">
-    {avatar_svg}
-  </g>
-  <!-- Bio -->
-  <text x="140" y="85" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[:80]}</text>
-  <text x="140" y="105" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[80:160] if len(bio) > 80 else ''}</text>
-  <!-- Metrics bar -->
-  <g transform="translate(20, 140)">
+  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_ABOUT}" rx="10" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
+  <text x="24" y="38" font-family="monospace" font-size="18" font-weight="600" fill="{ACCENT_GREEN}">> ABOUT</text>
+  <line x1="24" y1="44" x2="{CARD_W-24}" y2="44" stroke="{BORDER}" stroke-width="1"/>
+  <g transform="translate(24, 62)">{avatar_svg}</g>
+  <text x="140" y="82" font-family="monospace" font-size="16" font-weight="600" fill="{FG_PRIMARY}">{name}</text>
+  <text x="140" y="104" font-family="monospace" font-size="12" fill="{FG_MUTED}">{location if location else "Kathmandu, Nepal"}</text>
+  <text x="140" y="130" font-family="monospace" font-size="12" fill="{FG_PRIMARY}">{bio_line1}</text>
+  <text x="140" y="148" font-family="monospace" font-size="12" fill="{FG_PRIMARY}">{bio_line2}</text>
+  <g transform="translate(24, 166)">
     <g transform="translate(0, 0)">
-      <rect x="0" y="0" width="150" height="60" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="0.5"/>
-      <text x="75" y="22" text-anchor="middle" font-family="monospace" font-size="11" fill="{FG_MUTED}">COMMITS</text>
-      <text x="75" y="48" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="{ACCENT_GREEN}" class="metric-value">{total_commits:,}</text>
+      <rect x="0" y="0" width="188" height="44" rx="6" fill="{BG_DARK}" stroke="{BORDER}" stroke-width="1"/>
+      <text x="94" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="{FG_MUTED}">COMMITS</text>
+      <text x="94" y="36" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="{ACCENT_GREEN}" class="metric-value">{total_commits:,}</text>
     </g>
-    <g transform="translate(170, 0)">
-      <rect x="0" y="0" width="150" height="60" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="0.5"/>
-      <text x="75" y="22" text-anchor="middle" font-family="monospace" font-size="11" fill="{FG_MUTED}">PULL REQS</text>
-      <text x="75" y="48" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="{ACCENT_BLUE}" class="metric-value">{total_prs:,}</text>
+    <g transform="translate(202, 0)">
+      <rect x="0" y="0" width="188" height="44" rx="6" fill="{BG_DARK}" stroke="{BORDER}" stroke-width="1"/>
+      <text x="94" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="{FG_MUTED}">PULL REQS</text>
+      <text x="94" y="36" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="{ACCENT_BLUE}" class="metric-value">{total_prs:,}</text>
     </g>
-    <g transform="translate(340, 0)">
-      <rect x="0" y="0" width="150" height="60" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="0.5"/>
-      <text x="75" y="22" text-anchor="middle" font-family="monospace" font-size="11" fill="{FG_MUTED}">STARS</text>
-      <text x="75" y="48" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="{ACCENT_ORANGE}" class="metric-value">{total_stars:,}</text>
+    <g transform="translate(404, 0)">
+      <rect x="0" y="0" width="188" height="44" rx="6" fill="{BG_DARK}" stroke="{BORDER}" stroke-width="1"/>
+      <text x="94" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="{FG_MUTED}">STARS</text>
+      <text x="94" y="36" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="{ACCENT_ORANGE}" class="metric-value">{total_stars:,}</text>
     </g>
-    <g transform="translate(510, 0)">
-      <rect x="0" y="0" width="150" height="60" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="0.5"/>
-      <text x="75" y="22" text-anchor="middle" font-family="monospace" font-size="11" fill="{FG_MUTED}">BEST STREAK</text>
-      <text x="75" y="48" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="{ACCENT_PURPLE}" class="metric-value">{best_streak}</text>
+    <g transform="translate(606, 0)">
+      <rect x="0" y="0" width="188" height="44" rx="6" fill="{BG_DARK}" stroke="{BORDER}" stroke-width="1"/>
+      <text x="94" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="{FG_MUTED}">BEST STREAK</text>
+      <text x="94" y="36" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="{ACCENT_PURPLE}" class="metric-value">{best_streak}</text>
     </g>
   </g>
 </svg>'''
 
 def generate_projects_svg(repos):
-    featured = []
     repo_map = {r["name"]: r for r in repos}
+    featured = []
     for name in FEATURED_REPOS:
         if name in repo_map:
             r = repo_map[name]
             langs = fetch_repo_langs(name)
             top_lang = max(langs.items(), key=lambda x: x[1])[0] if langs else (r.get("language") or "Python")
             lang_color = LANG_COLORS.get(top_lang, ACCENT_BLUE)
-            desc = r.get("description") or ""
             featured.append({
-                "name": name,
-                "desc": desc[:60],
+                "name": trunc_esc(name, max_len=32),
+                "desc": trunc_esc_desc(r.get("description"), max_len=85, fallback="No description available"),
                 "stars": r.get("stargazers_count", 0),
-                "lang": top_lang,
+                "forks": r.get("forks_count", 0),
+                "lang": trunc_esc(top_lang, max_len=18),
                 "lang_color": lang_color,
                 "identicon": identicon_svg(name, 56),
                 "url": f"https://github.com/{OWNER}/{name}",
@@ -429,9 +460,8 @@ def generate_projects_svg(repos):
         featured.append({
             "name": "private-repo",
             "desc": "Private repository",
-            "stars": 0,
-            "lang": "Private",
-            "lang_color": FG_MUTED,
+            "stars": 0, "forks": 0,
+            "lang": "Private", "lang_color": FG_MUTED,
             "identicon": identicon_svg(f"private-{len(featured)}", 56),
             "url": "#",
         })
@@ -439,33 +469,34 @@ def generate_projects_svg(repos):
     cards = []
     for i, p in enumerate(featured[:4]):
         row, col = divmod(i, 2)
-        x = 20 + col * 340
-        y = 60 + row * 120
+        x = 24 + col * 398
+        y = 56 + row * 142
         cards.append(f'''
     <g transform="translate({x}, {y})">
-      <a href="{p["url"]}" target="_blank" style="text-decoration: none;">
-        <rect x="0" y="0" width="320" height="100" rx="8" fill="{BG_CARD}" stroke="#30363d" stroke-width="1"/>
-        <g transform="translate(15, 22)">{p["identicon"]}</g>
-        <text x="90" y="28" font-family="monospace" font-size="14" font-weight="bold" fill="{FG_PRIMARY}">{p["name"]}</text>
-        <text x="90" y="50" font-family="monospace" font-size="11" fill="{FG_MUTED}" width="220">{p["desc"]}</text>
-        <g transform="translate(90, 70)">
+      <a href="{p["url"]}" target="_blank" rel="noopener">
+        <rect x="0" y="0" width="378" height="126" rx="10" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
+        <g transform="translate(18, 35)">{p["identicon"]}</g>
+        <text x="92" y="30" font-family="monospace" font-size="14" font-weight="600" fill="{FG_PRIMARY}">{p["name"]}</text>
+        <text x="92" y="52" font-family="monospace" font-size="11" fill="{FG_MUTED}" width="270">{p["desc"]}</text>
+        <g transform="translate(92, 84)">
           <circle cx="6" cy="6" r="6" fill="{p["lang_color"]}"/>
-          <text x="18" y="10" font-family="monospace" font-size="11" fill="{FG_MUTED}">{p["lang"]}</text>
-          <text x="180" y="10" font-family="monospace" font-size="11" fill="{ACCENT_ORANGE}">★ {p["stars"]:,}</text>
+          <text x="18" y="11" font-family="monospace" font-size="10" fill="{FG_MUTED}">{p["lang"]}</text>
+          <text x="160" y="11" font-family="monospace" font-size="10" fill="{ACCENT_ORANGE}">★ {p["stars"]:,}</text>
+          <text x="250" y="11" font-family="monospace" font-size="10" fill="{FG_DIM}">⎇ {p["forks"]:,}</text>
         </g>
       </a>
     </g>''')
     
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" style="background:{BG_DARK}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_PROJECTS}" viewBox="0 0 {CARD_W} {CARD_H_PROJECTS}" style="background:{BG_DARK}">
   <defs>
     <style><![CDATA[
-      @keyframes hoverGlow {{ 0% {{ filter: drop-shadow(0 0 0 transparent); }} 100% {{ filter: drop-shadow(0 0 8px {ACCENT_BLUE}); }} }}
-      a:hover rect {{ animation: hoverGlow 0.3s ease-out forwards; }}
+      @keyframes hoverGlow {{ 0% {{ filter: drop-shadow(0 0 0 transparent); }} 100% {{ filter: drop-shadow(0 0 10px {ACCENT_BLUE}); }} }}
+      a:hover rect {{ animation: hoverGlow 0.25s ease-out forwards; }}
     ]]></style>
   </defs>
-  <rect x="0" y="0" width="700" height="300" rx="8" fill="{BG_DARK}"/>
-  <text x="20" y="35" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_BLUE}">> PROJECTS</text>
-  <line x1="20" y1="42" x2="680" y2="42" stroke="#30363d" stroke-width="1"/>
+  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_PROJECTS}" rx="10" fill="{BG_DARK}"/>
+  <text x="24" y="38" font-family="monospace" font-size="18" font-weight="600" fill="{ACCENT_BLUE}">> PROJECTS</text>
+  <line x1="24" y1="44" x2="{CARD_W-24}" y2="44" stroke="{BORDER}" stroke-width="1"/>
   {''.join(cards)}
 </svg>'''
 
@@ -487,12 +518,12 @@ def generate_activity_svg(contrib_data, current_streak, best_streak, this_year):
                 color = "#26a641"
             else:
                 color = "#39d353"
-            x = 20 + wi * 12
-            y = 60 + di * 12
+            x = 26 + wi * 15
+            y = 60 + di * 15
             pulse = ""
             if count > 0:
-                pulse = f'<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="{wi*0.1+di*0.01}s"/>'
-            cells.append(f'<rect x="{x}" y="{y}" width="10" height="10" rx="2" fill="{color}" data-date="{date_str}" data-count="{count}">{pulse}</rect>')
+                pulse = f'<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="{wi*0.08+di*0.01}s"/>'
+            cells.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{color}" data-date="{date_str}" data-count="{count}">{pulse}</rect>')
     
     months = []
     for wi, week in enumerate(weeks[-52:]):
@@ -501,57 +532,54 @@ def generate_activity_svg(contrib_data, current_streak, best_streak, this_year):
             try:
                 dt = datetime.fromisoformat(first_day)
                 if dt.day <= 7:
-                    months.append(f'<text x="{20 + wi*12}" y="52" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="middle">{dt.strftime("%b")}</text>')
+                    months.append(f'<text x="{26 + wi*15}" y="52" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="middle">{dt.strftime("%b")}</text>')
             except:
                 pass
     
     day_labels = ['Mon', 'Wed', 'Fri']
-    day_texts = ''.join(f'<text x="8" y="{60 + d*12 + 7}" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="end">{day_labels[i]}</text>' for i, d in enumerate([0, 2, 4]))
+    day_texts = ''.join(f'<text x="8" y="{60 + d*15 + 7}" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="end">{day_labels[i]}</text>' for i, d in enumerate([0, 2, 4]))
     
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" style="background:{BG_DARK}">
+    legend_x = CARD_W - 180
+    
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_ACTIVITY}" viewBox="0 0 {CARD_W} {CARD_H_ACTIVITY}" style="background:{BG_DARK}">
   <defs>
     <style><![CDATA[
       @keyframes pulseCell {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.6; }} }}
       rect[data-count] {{ animation: pulseCell 2s ease-in-out infinite; }}
     ]]></style>
   </defs>
-  <rect x="0" y="0" width="700" height="220" rx="8" fill="{BG_DARK}"/>
-  <text x="20" y="35" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_GREEN}">> ACTIVITY</text>
-  <line x1="20" y1="42" x2="680" y2="42" stroke="#30363d" stroke-width="1"/>
-  <!-- Day labels -->
+  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_ACTIVITY}" rx="10" fill="{BG_DARK}"/>
+  <text x="24" y="38" font-family="monospace" font-size="18" font-weight="600" fill="{ACCENT_GREEN}">> ACTIVITY</text>
+  <line x1="24" y1="44" x2="{CARD_W-24}" y2="44" stroke="{BORDER}" stroke-width="1"/>
   {day_texts}
-  <!-- Month labels -->
   {''.join(months)}
-  <!-- Heatmap cells -->
   <g transform="translate(0, 0)">
     {''.join(cells)}
   </g>
-  <!-- Stats -->
-  <g transform="translate(20, 190)">
-    <text x="0" y="0" font-family="monospace" font-size="12" fill="{FG_MUTED}">Current Streak</text>
-    <text x="0" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_GREEN}">{current_streak} days</text>
-    <text x="180" y="0" font-family="monospace" font-size="12" fill="{FG_MUTED}">Best Streak</text>
-    <text x="180" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_PURPLE}">{best_streak} days</text>
-    <text x="360" y="0" font-family="monospace" font-size="12" fill="{FG_MUTED}">This Year</text>
-    <text x="360" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="{ACCENT_BLUE}">{this_year:,} contributions</text>
+  <g transform="translate(24, 220)">
+    <text x="0" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">Current Streak</text>
+    <text x="0" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_GREEN}">{current_streak} days</text>
+    <text x="180" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">Best Streak</text>
+    <text x="180" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_PURPLE}">{best_streak} days</text>
+    <text x="360" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">This Year</text>
+    <text x="360" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_BLUE}">{this_year:,} contributions</text>
   </g>
-  <!-- Legend -->
-  <g transform="translate(550, 190)">
+  <g transform="translate({legend_x}, 38)">
     <text x="0" y="0" font-family="monospace" font-size="9" fill="{FG_MUTED}">Less</text>
-    <rect x="40" y="-8" width="10" height="10" rx="2" fill="#161b22"/>
-    <rect x="55" y="-8" width="10" height="10" rx="2" fill="#0e4429"/>
-    <rect x="70" y="-8" width="10" height="10" rx="2" fill="#006d32"/>
-    <rect x="85" y="-8" width="10" height="10" rx="2" fill="#26a641"/>
-    <rect x="100" y="-8" width="10" height="10" rx="2" fill="#39d353"/>
+    <rect x="40" y="-8" width="11" height="11" rx="2" fill="#161b22"/>
+    <rect x="55" y="-8" width="11" height="11" rx="2" fill="#0e4429"/>
+    <rect x="70" y="-8" width="11" height="11" rx="2" fill="#006d32"/>
+    <rect x="85" y="-8" width="11" height="11" rx="2" fill="#26a641"/>
+    <rect x="100" y="-8" width="11" height="11" rx="2" fill="#39d353"/>
     <text x="115" y="0" font-family="monospace" font-size="9" fill="{FG_MUTED}">More</text>
   </g>
 </svg>'''
 
 # ============ MAIN ============
 def main():
+    os.makedirs("assets", exist_ok=True)
     print(f"[profile] Generating for {OWNER}...")
     
-    # Try to fetch live data, fallback on failure
     try:
         user = fetch_user()
         repos = fetch_repos()
@@ -565,19 +593,8 @@ def main():
         commits = fallback["commits"]
         contrib_data = fallback["contrib_data"]
     
-    # Ensure fallbacks have empty strings for nullable fields
-    if user:
-        user["name"] = user.get("name") or ""
-        user["bio"] = user.get("bio") or ""
-        user["location"] = user.get("location") or ""
-        user["company"] = user.get("company") or ""
-    for r in repos:
-        r["description"] = r.get("description") or ""
-        r["language"] = r.get("language") or ""
-    
     current_streak, best_streak, this_year = compute_streaks(contrib_data)
     
-    # Aggregate languages
     all_langs = {}
     for r in repos:
         if not r.get("fork"):
@@ -593,13 +610,9 @@ def main():
     if not all_langs:
         all_langs = {"Python": 45000, "TypeScript": 12000, "JavaScript": 8000, "HTML": 3000, "CSS": 2000}
     
-    # Total stats
     total_commits = this_year if this_year > 0 else 42
     total_prs = sum(1 for r in repos if not r.get("fork"))
     total_stars = sum(r.get("stargazers_count", 0) for r in repos)
-    
-    # Generate SVGs
-    os.makedirs("assets", exist_ok=True)
     
     svgs = {
         "room.svg": generate_room_svg(user, repos, commits, all_langs),
@@ -614,20 +627,19 @@ def main():
             f.write(content)
         print(f"[profile] Wrote {path} ({len(content)} bytes)")
     
-    # Generate README
     repo_map = {r["name"]: r for r in repos}
     
     def get_repo_info(name, default_desc):
         r = repo_map.get(name, {"description": default_desc, "stargazers_count": 0, "language": "Python"})
         return {
-            "desc": r.get("description", default_desc) or default_desc,
+            "desc": trunc_esc_desc(r.get("description", default_desc), fallback=default_desc),
             "stars": r.get("stargazers_count", 0),
-            "lang": r.get("language") or "Python",
+            "lang": trunc_esc(r.get("language") or "Python"),
         }
     
-    r1 = get_repo_info("kathmandu-road-resilience", "Road resilience modeling for Kathmandu")
-    r2 = get_repo_info("lunar-lander-ppo", "PPO agent for Lunar Lander environment")
-    r3 = get_repo_info("neetcode-submissions", "NeetCode problem solutions")
+    r1 = get_repo_info("kathmandu-road-resilience", "Spectral graph analysis of central Kathmandu's road network")
+    r2 = get_repo_info("lunar-lander-ppo", "Autonomous rocket-landing RL agent with PPO")
+    r3 = get_repo_info("neetcode-submissions", "NeetCode problem solutions in Python")
     r4 = get_repo_info("signaldesk-india", "India signal desk dashboard")
     
     readme = f'''# Sagar Aryal
@@ -636,18 +648,22 @@ Full-stack developer • ML enthusiast • Open source contributor
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="100%" valign="top">
 <img src="./assets/room.svg" alt="Coding Room" width="100%"/>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="100%" valign="top">
 <img src="./assets/about-stats.svg" alt="About &amp; Stats" width="100%"/>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="100%" valign="top">
 <img src="./assets/projects.svg" alt="Featured Projects" width="100%"/>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="100%" valign="top">
 <img src="./assets/activity.svg" alt="Activity Heatmap" width="100%"/>
 </td>
 </tr>
