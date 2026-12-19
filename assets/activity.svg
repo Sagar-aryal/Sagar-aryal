@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" style="background:#0d1117">
+  <defs>
+    <style><![CDATA[
+      @keyframes pulseCell { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+      rect[data-count] { animation: pulseCell 2s ease-in-out infinite; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="700" height="220" rx="8" fill="#0d1117"/>
+  <text x="20" y="35" font-family="monospace" font-size="18" font-weight="bold" fill="#3fb950">> ACTIVITY</text>
+  <line x1="20" y1="42" x2="680" y2="42" stroke="#30363d" stroke-width="1"/>
+  <!-- Day labels -->
+  <text x="8" y="67" font-family="monospace" font-size="9" fill="#8b949e" text-anchor="end">Mon</text><text x="8" y="91" font-family="monospace" font-size="9" fill="#8b949e" text-anchor="end">Wed</text><text x="8" y="115" font-family="monospace" font-size="9" fill="#8b949e" text-anchor="end">Fri</text>
+  <!-- Month labels -->
+  
+  <!-- Heatmap cells -->
+  <g transform="translate(0, 0)">
+    
+  </g>
+  <!-- Stats -->
+  <g transform="translate(20, 190)">
+    <text x="0" y="0" font-family="monospace" font-size="12" fill="#8b949e">Current Streak</text>
+    <text x="0" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="#3fb950">0 days</text>
+    <text x="180" y="0" font-family="monospace" font-size="12" fill="#8b949e">Best Streak</text>
+    <text x="180" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="#a371f7">0 days</text>
+    <text x="360" y="0" font-family="monospace" font-size="12" fill="#8b949e">This Year</text>
+    <text x="360" y="20" font-family="monospace" font-size="18" font-weight="bold" fill="#58a6ff">0 contributions</text>
+  </g>
+  <!-- Legend -->
+  <g transform="translate(550, 190)">
+    <text x="0" y="0" font-family="monospace" font-size="9" fill="#8b949e">Less</text>
+    <rect x="40" y="-8" width="10" height="10" rx="2" fill="#161b22"/>
+    <rect x="55" y="-8" width="10" height="10" rx="2" fill="#0e4429"/>
+    <rect x="70" y="-8" width="10" height="10" rx="2" fill="#006d32"/>
+    <rect x="85" y="-8" width="10" height="10" rx="2" fill="#26a641"/>
+    <rect x="100" y="-8" width="10" height="10" rx="2" fill="#39d353"/>
+    <text x="115" y="0" font-family="monospace" font-size="9" fill="#8b949e">More</text>
+  </g>
+</svg>

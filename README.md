@@ -25,11 +25,11 @@ Full-stack developer • ML enthusiast • Open source contributor
 
 | Project | Description | Stars | Language |
 |---------|-------------|-------|----------|
-| [kathmandu-road-resilience](https://github.com/Sagar-aryal/kathmandu-road-resilience) | Road resilience modeling for Kathmandu | ★ 0 | Python |
-| [lunar-lander-ppo](https://github.com/Sagar-aryal/lunar-lander-ppo) | PPO agent for Lunar Lander environment | ★ 0 | Python |
-| [neetcode-submissions](https://github.com/Sagar-aryal/neetcode-submissions) | NeetCode problem solutions | ★ 0 | Python |
+| [kathmandu-road-resilience](https://github.com/Sagar-aryal/kathmandu-road-resilience) | Spectral graph analysis of central Kathmandu's road network (N=2,487 nodes, M=3,193 edges). Models targeted bottleneck collapse (-76.9% efficiency) and uses Fiedler optimization to pinpoint 5 optimal <=300m links (+3.83% post-attack gain). Includes reproducible Python code, LaTeX paper, and interactive map. | ★ 2 | Jupyter Notebook |
+| [lunar-lander-ppo](https://github.com/Sagar-aryal/lunar-lander-ppo) | Autonomous rocket-landing RL agent trained with Proximal Policy Optimization (PPO) and custom 60 FPS telemetry rendering. | ★ 1 | Jupyter Notebook |
+| [neetcode-submissions](https://github.com/Sagar-aryal/neetcode-submissions) | My NeetCode.io problem submissions | ★ 0 | Python |
 | [signaldesk-india](https://github.com/Sagar-aryal/signaldesk-india) | India signal desk dashboard | ★ 0 | TypeScript |
 
 ---
 
-*Auto-generated every 6 hours via GitHub Actions • Last updated: 2026-12-19 10:06 UTC*
+*Auto-generated every 6 hours via GitHub Actions • Last updated: 2026-12-19 13:04 UTC*

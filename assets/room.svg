@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" style="background:#0d1117">
+  <defs>
+    <style><![CDATA[
+      @keyframes scroll { 0% { transform: translateY(0); } 100% { transform: translateY(-160px); } }
+      @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+      @keyframes drift { 0% { transform: translateX(0); } 100% { transform: translateX(80px); } }
+      @keyframes steam { 0% { transform: translateY(0) scale(1); opacity: 0.8; } 100% { transform: translateY(-40px) scale(0.5); opacity: 0; } }
+      @keyframes floatZ { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+      .scroll-log { animation: scroll 20s linear infinite; }
+      .cursor { animation: blink 1s step-end infinite; }
+      .cloud { animation: drift 30s ease-in-out infinite alternate; }
+      .steam { animation: steam 3s ease-out infinite; }
+      .z-bubble { animation: floatZ 2s ease-out infinite; }
+    ]]></style>
+  </defs>
+  <!-- Floor -->
+  <rect x="0" y="420" width="800" height="80" fill="#0d1117"/>
+  <rect x="0" y="415" width="800" height="5" fill="#21262d"/>
+  <!-- Back wall -->
+  <rect x="0" y="0" width="800" height="420" fill="#161b22"/>
+  <!-- Window -->
+  <g transform="translate(580, 40)">
+    <rect x="0" y="0" width="180" height="140" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+    <line x1="90" y1="0" x2="90" y2="140" stroke="#30363d" stroke-width="2"/>
+    <line x1="0" y1="70" x2="180" y2="70" stroke="#30363d" stroke-width="2"/>
+    <!-- Clouds -->
+    <g class="cloud" style="transform-origin: 0 0;">
+      <circle cx="20" cy="30" r="15" fill="#2d333b"/>
+      <circle cx="40" cy="25" r="18" fill="#2d333b"/>
+      <circle cx="60" cy="30" r="15" fill="#2d333b"/>
+    </g>
+    <g class="cloud" style="transform-origin: 0 0; animation-delay: -10s;">
+      <circle cx="120" cy="90" r="12" fill="#2d333b"/>
+      <circle cx="140" cy="85" r="15" fill="#2d333b"/>
+      <circle cx="160" cy="90" r="12" fill="#2d333b"/>
+    </g>
+  </g>
+  <!-- Desk -->
+  <rect x="100" y="340" width="500" height="40" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+  <rect x="100" y="380" width="500" height="40" fill="#1c2128"/>
+  <!-- Monitor -->
+  <rect x="180" y="180" width="320" height="160" fill="#0d1117" stroke="#30363d" stroke-width="2" rx="4"/>
+  <rect x="185" y="185" width="310" height="150" fill="#0d1117"/>
+  <!-- Git log on monitor -->
+  <g transform="translate(195, 195)">
+    <rect x="0" y="0" width="290" height="130" fill="#0d1117"/>
+    <g class="scroll-log">
+      <text x="10" y="20" font-family="monospace" font-size="11" fill="#8b949e">feat: add road resilience model</text><text x="10" y="36" font-family="monospace" font-size="11" fill="#8b949e">fix: ppo training stability</text><text x="10" y="52" font-family="monospace" font-size="11" fill="#8b949e">refactor: neetcode solutions</text><text x="10" y="68" font-family="monospace" font-size="11" fill="#8b949e">chore: update signal desk</text><text x="10" y="84" font-family="monospace" font-size="11" fill="#8b949e">docs: add architecture diagram</text><text x="10" y="100" font-family="monospace" font-size="11" fill="#8b949e">test: add integration tests</text><text x="10" y="116" font-family="monospace" font-size="11" fill="#8b949e">perf: optimize inference</text><text x="10" y="132" font-family="monospace" font-size="11" fill="#8b949e">ci: add workflow</text>
+    </g>
+    <text x="10" y="148" font-family="monospace" font-size="11" fill="#3fb950">
+      <tspan class="cursor">▋</tspan>
+    </text>
+  </g>
+  <!-- Monitor stand -->
+  <rect x="315" y="340" width="50" height="10" fill="#30363d"/>
+  <rect x="330" y="350" width="20" height="30" fill="#30363d"/>
+  <!-- Mug with steam -->
+  <g transform="translate(420, 300)">
+    <path d="M0,0 h60 v40 h-60 z" fill="none" stroke="#30363d" stroke-width="2"/>
+    <path d="M60,5 q15,0 15,15 q0,15 -15,15" fill="none" stroke="#30363d" stroke-width="2"/>
+    <g class="steam">
+      <path d="M20,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="steam" style="animation-delay: -1s;">
+      <path d="M30,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g class="steam" style="animation-delay: -2s;">
+      <path d="M40,-5 q-5,-10 0,-15 q5,-5 10,0" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Sleeping cat -->
+  <g transform="translate(550, 330)">
+    <!-- Body -->
+    <ellipse cx="30" cy="20" rx="35" ry="20" fill="#ff8800"/>
+    <!-- Head -->
+    <ellipse cx="65" cy="5" rx="18" ry="16" fill="#ff8800"/>
+    <!-- Ears -->
+    <polygon points="55,-5 60,-25 65,-5" fill="#ff8800"/>
+    <polygon points="70,-5 75,-25 80,-5" fill="#ff8800"/>
+    <!-- Closed eyes -->
+    <line x1="58" y1="5" x2="64" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <line x1="70" y1="5" x2="76" y2="5" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <!-- Z bubbles -->
+    <g class="z-bubble" transform="translate(85, -10)">
+      <text x="0" y="0" font-family="monospace" font-size="14" fill="#8b949e" font-weight="bold">Z</text>
+    </g>
+    <g class="z-bubble" style="animation-delay: -0.7s;" transform="translate(95, -25)">
+      <text x="0" y="0" font-family="monospace" font-size="12" fill="#8b949e" font-weight="bold">Z</text>
+    </g>
+    <g class="z-bubble" style="animation-delay: -1.4s;" transform="translate(105, -40)">
+      <text x="0" y="0" font-family="monospace" font-size="10" fill="#8b949e" font-weight="bold">Z</text>
+    </g>
+    <!-- Tail -->
+    <path d="M-5,20 q-15,0 -15,-15 q0,-15 15,-15" fill="none" stroke="#ff8800" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Wall plaque -->
+  <g transform="translate(100, 100)">
+    <rect x="0" y="0" width="200" height="50" rx="4" fill="#1c2128" stroke="#30363d" stroke-width="1"/>
+    <text x="100" y="32" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#e6edf3">SAGAR ARYAL</text>
+  </g>
+  <!-- Bookshelf with language-colored books -->
+  <g transform="translate(50, 180)">
+    <rect x="0" y="0" width="30" height="122" fill="#da5b0b" rx="2"/><text x="15" y="142" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 15 142)">Jupyter </text><rect x="35" y="0" width="30" height="98" fill="#3178c6" rx="2"/><text x="50" y="118" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 50 118)">TypeScri</text><rect x="70" y="0" width="30" height="109" fill="#e34c26" rx="2"/><text x="85" y="129" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 85 129)">HTML</text><rect x="105" y="0" width="30" height="85" fill="#3776ab" rx="2"/><text x="120" y="105" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 120 105)">Python</text><rect x="140" y="0" width="30" height="80" fill="#1572b6" rx="2"/><text x="155" y="100" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 155 100)">CSS</text><rect x="175" y="0" width="30" height="90" fill="#58a6ff" rx="2"/><text x="190" y="110" text-anchor="middle" font-family="monospace" font-size="7" fill="#0d1117" transform="rotate(-90 190 110)">TeX</text>
+  </g>
+  <!-- Keyboard -->
+  <rect x="200" y="390" width="280" height="15" rx="2" fill="#1c2128" stroke="#30363d" stroke-width="0.5"/>
+  <!-- Chair -->
+  <rect x="280" y="390" width="80" height="50" fill="#1c2128"/>
+  <rect x="290" y="340" width="60" height="50" fill="#1c2128"/>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" style="background:#0d1117">
+  <defs>
+    <style><![CDATA[
+      @keyframes hoverGlow { 0% { filter: drop-shadow(0 0 0 transparent); } 100% { filter: drop-shadow(0 0 8px #58a6ff); } }
+      a:hover rect { animation: hoverGlow 0.3s ease-out forwards; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="700" height="300" rx="8" fill="#0d1117"/>
+  <text x="20" y="35" font-family="monospace" font-size="18" font-weight="bold" fill="#58a6ff">> PROJECTS</text>
+  <line x1="20" y1="42" x2="680" y2="42" stroke="#30363d" stroke-width="1"/>
+  
+    <g transform="translate(20, 60)">
+      <a href="https://github.com/Sagar-aryal/kathmandu-road-resilience" target="_blank" style="text-decoration: none;">
+        <rect x="0" y="0" width="320" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+        <g transform="translate(15, 22)"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="11" y="0" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="33" y="0" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="11" y="11" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="22" y="11" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="33" y="11" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="0" y="33" width="11" height="11" fill="hsl(173, 70%, 45%)"/><rect x="44" y="33" width="11" height="11" fill="hsl(173, 70%, 45%)"/></svg></g>
+        <text x="90" y="28" font-family="monospace" font-size="14" font-weight="bold" fill="#e6edf3">kathmandu-road-resilience</text>
+        <text x="90" y="50" font-family="monospace" font-size="11" fill="#8b949e" width="220">Spectral graph analysis of central Kathmandu's road network </text>
+        <g transform="translate(90, 70)">
+          <circle cx="6" cy="6" r="6" fill="#da5b0b"/>
+          <text x="18" y="10" font-family="monospace" font-size="11" fill="#8b949e">Jupyter Notebook</text>
+          <text x="180" y="10" font-family="monospace" font-size="11" fill="#d29922">★ 2</text>
+        </g>
+      </a>
+    </g>
+    <g transform="translate(360, 60)">
+      <a href="https://github.com/Sagar-aryal/lunar-lander-ppo" target="_blank" style="text-decoration: none;">
+        <rect x="0" y="0" width="320" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+        <g transform="translate(15, 22)"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="0" y="0" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="22" y="0" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="44" y="0" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="22" y="11" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="0" y="22" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="44" y="22" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="0" y="33" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="44" y="33" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="0" y="44" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="11" y="44" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="22" y="44" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="33" y="44" width="11" height="11" fill="hsl(133, 70%, 45%)"/><rect x="44" y="44" width="11" height="11" fill="hsl(133, 70%, 45%)"/></svg></g>
+        <text x="90" y="28" font-family="monospace" font-size="14" font-weight="bold" fill="#e6edf3">lunar-lander-ppo</text>
+        <text x="90" y="50" font-family="monospace" font-size="11" fill="#8b949e" width="220">Autonomous rocket-landing RL agent trained with Proximal Pol</text>
+        <g transform="translate(90, 70)">
+          <circle cx="6" cy="6" r="6" fill="#da5b0b"/>
+          <text x="18" y="10" font-family="monospace" font-size="11" fill="#8b949e">Jupyter Notebook</text>
+          <text x="180" y="10" font-family="monospace" font-size="11" fill="#d29922">★ 1</text>
+        </g>
+      </a>
+    </g>
+    <g transform="translate(20, 180)">
+      <a href="https://github.com/Sagar-aryal/neetcode-submissions" target="_blank" style="text-decoration: none;">
+        <rect x="0" y="0" width="320" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+        <g transform="translate(15, 22)"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="0" y="0" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="44" y="0" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="22" y="11" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="11" y="22" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="22" y="22" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="33" y="22" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="0" y="33" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="11" y="33" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="22" y="33" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="33" y="33" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="44" y="33" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="0" y="44" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="22" y="44" width="11" height="11" fill="hsl(283, 70%, 45%)"/><rect x="44" y="44" width="11" height="11" fill="hsl(283, 70%, 45%)"/></svg></g>
+        <text x="90" y="28" font-family="monospace" font-size="14" font-weight="bold" fill="#e6edf3">neetcode-submissions</text>
+        <text x="90" y="50" font-family="monospace" font-size="11" fill="#8b949e" width="220">My NeetCode.io problem submissions</text>
+        <g transform="translate(90, 70)">
+          <circle cx="6" cy="6" r="6" fill="#3776ab"/>
+          <text x="18" y="10" font-family="monospace" font-size="11" fill="#8b949e">Python</text>
+          <text x="180" y="10" font-family="monospace" font-size="11" fill="#d29922">★ 0</text>
+        </g>
+      </a>
+    </g>
+    <g transform="translate(360, 180)">
+      <a href="https://github.com/Sagar-aryal/signaldesk-india" target="_blank" style="text-decoration: none;">
+        <rect x="0" y="0" width="320" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+        <g transform="translate(15, 22)"><svg width="56" height="56" viewBox="0 0 56 56"><rect x="11" y="0" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="22" y="0" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="33" y="0" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="0" y="11" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="11" y="11" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="22" y="11" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="33" y="11" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="44" y="11" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="11" y="22" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="22" y="22" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="33" y="22" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="11" y="33" width="11" height="11" fill="hsl(25, 70%, 45%)"/><rect x="33" y="33" width="11" height="11" fill="hsl(25, 70%, 45%)"/></svg></g>
+        <text x="90" y="28" font-family="monospace" font-size="14" font-weight="bold" fill="#e6edf3">signaldesk-india</text>
+        <text x="90" y="50" font-family="monospace" font-size="11" fill="#8b949e" width="220"></text>
+        <g transform="translate(90, 70)">
+          <circle cx="6" cy="6" r="6" fill="#3178c6"/>
+          <text x="18" y="10" font-family="monospace" font-size="11" fill="#8b949e">TypeScript</text>
+          <text x="180" y="10" font-family="monospace" font-size="11" fill="#d29922">★ 0</text>
+        </g>
+      </a>
+    </g>
+</svg>
