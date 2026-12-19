@@ -20,13 +20,6 @@ if TOKEN:
 API_BASE = "https://api.github.com"
 GRAPHQL_URL = "https://api.github.com/graphql"
 
-FEATURED_REPOS = [
-    "kathmandu-road-resilience",
-    "lunar-lander-ppo",
-    "neetcode-submissions",
-    "signaldesk-india",
-]
-
 # Color palette (GitHub Dark)
 BG_DARK = "#0d1117"
 BG_CARD = "#161b22"
@@ -52,8 +45,7 @@ LANG_COLORS = {
 CARD_W = 840
 CARD_H_ROOM = 420
 CARD_H_ABOUT = 220
-CARD_H_PROJECTS = 340
-CARD_H_ACTIVITY = 260
+
 
 # ============ NULL-SAFE XML-ESCAPED DATA LAYER ============
 def trunc_esc(val, max_len=80, fallback=""):
@@ -77,6 +69,7 @@ def trunc_esc_desc(val, max_len=100, fallback=""):
     if len(s) > max_len:
         s = s[:max_len-1] + "…"
     return html.escape(s, quote=True)
+
 
 # ============ HTTP HELPERS ============
 def http_get(url, headers=None):
@@ -103,6 +96,7 @@ def http_post(url, data, headers=None):
         if e.code == 403 and not TOKEN:
             return None
         raise
+
 
 # ============ DATA FETCHING ============
 def fetch_user():
@@ -219,6 +213,7 @@ def identicon_svg(seed, size=64):
                 rects.append(f'<rect x="{c*cell}" y="{r*cell}" width="{cell}" height="{cell}" fill="{color}"/>')
     return f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">{"".join(rects)}</svg>'
 
+
 # ============ FALLBACK DATA ============
 def get_fallback_data():
     return {
@@ -254,12 +249,13 @@ def get_fallback_data():
         "langs": {"Python": 45000, "TypeScript": 12000, "JavaScript": 8000, "HTML": 3000, "CSS": 2000},
     }
 
+
 # ============ SVG GENERATORS ============
 def generate_room_svg(user, repos, commits, langs):
     top_langs = sorted(langs.items(), key=lambda x: -x[1])[:6]
     lang_colors = [LANG_COLORS.get(n, ACCENT_BLUE) for n, _ in top_langs]
     
-    log_lines = commits[:8] if commits else [
+    log_lines = commits[:7] if commits else [
         "feat: add road resilience model",
         "fix: ppo training stability",
         "refactor: neetcode solutions",
@@ -267,9 +263,8 @@ def generate_room_svg(user, repos, commits, langs):
         "docs: add architecture diagram",
         "test: add integration tests",
         "perf: optimize inference",
-        "ci: add workflow",
     ]
-    log_lines = [trunc_esc(line, max_len=55) for line in log_lines]
+    log_lines = [trunc_esc(line, max_len=50) for line in log_lines]
     
     name = trunc_esc(user.get("name") if user else "", max_len=30, fallback="SAGAR ARYAL")
     total_lang_bytes = sum(x[1] for x in top_langs) if top_langs else 1
@@ -328,12 +323,12 @@ def generate_room_svg(user, repos, commits, langs):
     <circle cx="277" cy="104" r="6" fill="#ff5f56"/>
     <circle cx="293" cy="104" r="6" fill="#ffbd2e"/>
     <circle cx="309" cy="104" r="6" fill="#27c93f"/>
-    <text x="280" y="122" font-family="monospace" font-size="11" fill="{FG_MUTED}">▶ git log --oneline -8</text>
+    <text x="280" y="122" font-family="monospace" font-size="11" fill="{FG_MUTED}">▶ git log --oneline -7</text>
     {''.join(
-      f'<text x="280" y="{140 + i*16}" font-family="monospace" font-size="11" fill="{FG_MUTED}">{line}</text>'
+      f'<text x="280" y="{138 + i*16}" font-family="monospace" font-size="11" fill="{FG_MUTED}">{line}</text>'
       for i, line in enumerate(log_lines)
     )}
-    <text x="420" y="140" font-family="monospace" font-size="11" fill="{ACCENT_GREEN}" class="cursor">_</text>
+    <text x="580" y="138" font-family="monospace" font-size="11" fill="{ACCENT_GREEN}" class="cursor">_</text>
   </g>
   <rect x="420" y="250" width="50" height="10" rx="2" fill="{BORDER}"/>
   <rect x="435" y="260" width="20" height="26" rx="2" fill="{BORDER}"/>
@@ -359,8 +354,8 @@ def generate_room_svg(user, repos, commits, langs):
     <ellipse cx="55" cy="0" rx="15" ry="13" fill="#ff8800"/>
     <polygon points="45,-10 50,-30 55,-10" fill="#ff8800"/>
     <polygon points="60,-10 65,-30 70,-10" fill="#ff8800"/>
-    <line x1="48" y1="0" x2="54" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
-    <line x1="60" y1="0" x2="66" y2="0" stroke="#0d1117" stroke-width="2" stroke-linecap="round"/>
+    <line x1="48" y1="0" x2="54" y2="0" stroke="{BG_DARK}" stroke-width="2" stroke-linecap="round"/>
+    <line x1="60" y1="0" x2="66" y2="0" stroke="{BG_DARK}" stroke-width="2" stroke-linecap="round"/>
     <g class="z-bubble" transform="translate(72, -8)">
       <text x="0" y="0" font-family="monospace" font-size="12" fill="{FG_MUTED}" font-weight="bold">z</text>
     </g>
@@ -374,7 +369,7 @@ def generate_room_svg(user, repos, commits, langs):
   </g>
   
   <!-- TOP-RIGHT WINDOW -->
-  <rect x="675" y="36" width="130" height="130" rx="4" fill="#0d1117" stroke="{BORDER}" stroke-width="1.5"/>
+  <rect x="675" y="36" width="130" height="130" rx="4" fill="{BG_DARK}" stroke="{BORDER}" stroke-width="1.5"/>
   <line x1="740" y1="36" x2="740" y2="166" stroke="{BORDER}" stroke-width="1"/>
   <line x1="675" y1="101" x2="805" y2="101" stroke="{BORDER}" stroke-width="1"/>
   <g clip-path="url(#window-clip)">
@@ -448,46 +443,58 @@ def generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_s
 </svg>'''
 
 def generate_projects_svg(repos):
-    repo_map = {r["name"]: r for r in repos}
-    featured = []
-    for name in FEATURED_REPOS:
-        if name in repo_map:
-            r = repo_map[name]
-            langs = fetch_repo_langs(name)
-            top_lang = max(langs.items(), key=lambda x: x[1])[0] if langs else (r.get("language") or "Python")
-            lang_color = LANG_COLORS.get(top_lang, ACCENT_BLUE)
-            featured.append({
-                "name": trunc_esc(name, max_len=32),
-                "desc": trunc_esc_desc(r.get("description"), max_len=85, fallback="No description available"),
-                "stars": r.get("stargazers_count", 0),
-                "forks": r.get("forks_count", 0),
-                "lang": trunc_esc(top_lang, max_len=18),
-                "lang_color": lang_color,
-                "identicon": identicon_svg(name, 56),
-                "url": f"https://github.com/{OWNER}/{name}",
-            })
-    while len(featured) < 4:
-        featured.append({
-            "name": "private-repo",
-            "desc": "Private repository",
-            "stars": 0, "forks": 0,
-            "lang": "Private", "lang_color": FG_MUTED,
-            "identicon": identicon_svg(f"private-{len(featured)}", 56),
-            "url": "#",
+    """Generate projects card showing ALL non-fork repos in a grid."""
+    # Filter non-fork repos
+    non_fork_repos = [r for r in repos if not r.get("fork")]
+    
+    if not non_fork_repos:
+        non_fork_repos = [{"name": "no-repos", "description": "No public repositories yet", "stargazers_count": 0, "forks_count": 0, "language": "Python"}]
+    
+    # Build card data for all repos
+    cards_data = []
+    for r in non_fork_repos:
+        langs = fetch_repo_langs(r["name"])
+        top_lang = max(langs.items(), key=lambda x: x[1])[0] if langs else (r.get("language") or "Python")
+        lang_color = LANG_COLORS.get(top_lang, ACCENT_BLUE)
+        cards_data.append({
+            "name": trunc_esc(r["name"], max_len=32),
+            "desc": trunc_esc_desc(r.get("description"), max_len=85, fallback="No description available"),
+            "stars": r.get("stargazers_count", 0),
+            "forks": r.get("forks_count", 0),
+            "lang": trunc_esc(top_lang, max_len=18),
+            "lang_color": lang_color,
+            "identicon": identicon_svg(r["name"], 56),
+            "url": f"https://github.com/{OWNER}/{r['name']}",
         })
     
+    # Calculate grid layout: 2 columns, dynamic rows
+    cols = 2
+    card_w = 398
+    card_h = 142
+    padding_x = 24
+    padding_y = 56
+    gap_x = 20
+    gap_y = 16
+    
+    rows = (len(cards_data) + cols - 1) // cols
+    svg_height = padding_y + rows * card_h + (rows - 1) * gap_y + 24
+    
     cards = []
-    for i, p in enumerate(featured[:4]):
-        row, col = divmod(i, 2)
-        x = 24 + col * 398
-        y = 56 + row * 142
+    for i, p in enumerate(cards_data):
+        row, col = divmod(i, cols)
+        x = padding_x + col * (card_w + gap_x)
+        y = padding_y + row * (card_h + gap_y)
+        # Truncate description to fit in card width (max ~45 chars per line, 2 lines)
+        desc = p["desc"]
+        if len(desc) > 85:
+            desc = desc[:82] + "…"
         cards.append(f'''
     <g transform="translate({x}, {y})">
       <a href="{p["url"]}" target="_blank" rel="noopener">
-        <rect x="0" y="0" width="378" height="126" rx="10" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
+        <rect x="0" y="0" width="{card_w}" height="{card_h}" rx="10" fill="{BG_CARD}" stroke="{BORDER}" stroke-width="1.5"/>
         <g transform="translate(18, 35)">{p["identicon"]}</g>
         <text x="92" y="30" font-family="monospace" font-size="14" font-weight="600" fill="{FG_PRIMARY}">{p["name"]}</text>
-        <text x="92" y="52" font-family="monospace" font-size="11" fill="{FG_MUTED}">{p["desc"][:80]}</text>
+        <text x="92" y="52" font-family="monospace" font-size="11" fill="{FG_MUTED}">{desc}</text>
         <g transform="translate(92, 84)">
           <circle cx="6" cy="6" r="6" fill="{p["lang_color"]}"/>
           <text x="18" y="11" font-family="monospace" font-size="10" fill="{FG_MUTED}">{p["lang"]}</text>
@@ -497,93 +504,21 @@ def generate_projects_svg(repos):
       </a>
     </g>''')
     
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_PROJECTS}" viewBox="0 0 {CARD_W} {CARD_H_PROJECTS}" style="background:{BG_DARK}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{svg_height}" viewBox="0 0 {CARD_W} {svg_height}" style="background:{BG_DARK}">
   <defs>
     <style><![CDATA[
       @keyframes hoverGlow {{ 0% {{ filter: drop-shadow(0 0 0 transparent); }} 100% {{ filter: drop-shadow(0 0 10px {ACCENT_BLUE}); }} }}
       a:hover rect {{ animation: hoverGlow 0.25s ease-out forwards; }}
     ]]></style>
   </defs>
-  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_PROJECTS}" rx="10" fill="{BG_DARK}"/>
+  <rect x="0" y="0" width="{CARD_W}" height="{svg_height}" rx="10" fill="{BG_DARK}"/>
   <text x="24" y="38" font-family="monospace" font-size="18" font-weight="600" fill="{ACCENT_BLUE}">> PROJECTS</text>
   <line x1="24" y1="44" x2="{CARD_W-24}" y2="44" stroke="{BORDER}" stroke-width="1"/>
   {''.join(cards)}
 </svg>'''
 
-def generate_activity_svg(contrib_data, current_streak, best_streak, this_year):
-    weeks = contrib_data.get("weeks", []) if contrib_data else []
-    
-    cells = []
-    for wi, week in enumerate(weeks[-52:]):
-        for di, day in enumerate(week.get("contributionDays", [])):
-            count = day.get("contributionCount", 0)
-            date_str = day.get("date", "")
-            if count == 0:
-                color = "#161b22"
-            elif count <= 3:
-                color = "#0e4429"
-            elif count <= 6:
-                color = "#006d32"
-            elif count <= 9:
-                color = "#26a641"
-            else:
-                color = "#39d353"
-            x = 26 + wi * 15
-            y = 60 + di * 15
-            pulse = ""
-            if count > 0:
-                pulse = f'<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="{wi*0.08+di*0.01}s"/>'
-            cells.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{color}" data-date="{date_str}" data-count="{count}">{pulse}</rect>')
-    
-    months = []
-    for wi, week in enumerate(weeks[-52:]):
-        if wi % 4 == 0 and week.get("contributionDays"):
-            first_day = week["contributionDays"][0]["date"]
-            try:
-                dt = datetime.fromisoformat(first_day)
-                if dt.day <= 7:
-                    months.append(f'<text x="{26 + wi*15}" y="52" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="middle">{dt.strftime("%b")}</text>')
-            except:
-                pass
-    
-    day_labels = ['Mon', 'Wed', 'Fri']
-    day_texts = ''.join(f'<text x="8" y="{60 + d*15 + 7}" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="end">{day_labels[i]}</text>' for i, d in enumerate([0, 2, 4]))
-    
-    legend_x = CARD_W - 180
-    
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H_ACTIVITY}" viewBox="0 0 {CARD_W} {CARD_H_ACTIVITY}" style="background:{BG_DARK}">
-  <defs>
-    <style><![CDATA[
-      @keyframes pulseCell {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: 0.6; }} }}
-      rect[data-count] {{ animation: pulseCell 2s ease-in-out infinite; }}
-    ]]></style>
-  </defs>
-  <rect x="0" y="0" width="{CARD_W}" height="{CARD_H_ACTIVITY}" rx="10" fill="{BG_DARK}"/>
-  <text x="24" y="38" font-family="monospace" font-size="18" font-weight="600" fill="{ACCENT_GREEN}">> ACTIVITY</text>
-  <line x1="24" y1="44" x2="{CARD_W-24}" y2="44" stroke="{BORDER}" stroke-width="1"/>
-  {day_texts}
-  {''.join(months)}
-  <g transform="translate(0, 0)">
-    {''.join(cells)}
-  </g>
-  <g transform="translate(24, 220)">
-    <text x="0" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">Current Streak</text>
-    <text x="0" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_GREEN}">{current_streak} days</text>
-    <text x="180" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">Best Streak</text>
-    <text x="180" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_PURPLE}">{best_streak} days</text>
-    <text x="360" y="0" font-family="monospace" font-size="11" fill="{FG_MUTED}">This Year</text>
-    <text x="360" y="20" font-family="monospace" font-size="16" font-weight="700" fill="{ACCENT_BLUE}">{this_year:,} contributions</text>
-  </g>
-  <g transform="translate({legend_x}, 38)">
-    <text x="0" y="0" font-family="monospace" font-size="9" fill="{FG_MUTED}">Less</text>
-    <rect x="40" y="-8" width="11" height="11" rx="2" fill="#161b22"/>
-    <rect x="55" y="-8" width="11" height="11" rx="2" fill="#0e4429"/>
-    <rect x="70" y="-8" width="11" height="11" rx="2" fill="#006d32"/>
-    <rect x="85" y="-8" width="11" height="11" rx="2" fill="#26a641"/>
-    <rect x="100" y="-8" width="11" height="11" rx="2" fill="#39d353"/>
-    <text x="115" y="0" font-family="monospace" font-size="9" fill="{FG_MUTED}">More</text>
-  </g>
-</svg>'''
+# Removed generate_activity_svg per user request
+
 
 # ============ MAIN ============
 def main():
@@ -628,7 +563,6 @@ def main():
         "room.svg": generate_room_svg(user, repos, commits, all_langs),
         "about-stats.svg": generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_streak),
         "projects.svg": generate_projects_svg(repos),
-        "activity.svg": generate_activity_svg(contrib_data, current_streak, best_streak, this_year),
     }
     
     for name, content in svgs.items():
@@ -656,37 +590,9 @@ def main():
 
 Full-stack developer • ML enthusiast • Open source contributor
 
-<table>
-<tr>
-<td width="100%" valign="top">
 <img src="./assets/room.svg" alt="Coding Room" width="100%"/>
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
 <img src="./assets/about-stats.svg" alt="About &amp; Stats" width="100%"/>
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-<img src="./assets/projects.svg" alt="Featured Projects" width="100%"/>
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-<img src="./assets/activity.svg" alt="Activity Heatmap" width="100%"/>
-</td>
-</tr>
-</table>
-
-## Featured Projects
-
-| Project | Description | Stars | Language |
-|---------|-------------|-------|----------|
-| [kathmandu-road-resilience](https://github.com/{OWNER}/kathmandu-road-resilience) | {r1["desc"]} | ★ {r1["stars"]:,} | {r1["lang"]} |
-| [lunar-lander-ppo](https://github.com/{OWNER}/lunar-lander-ppo) | {r2["desc"]} | ★ {r2["stars"]:,} | {r2["lang"]} |
-| [neetcode-submissions](https://github.com/{OWNER}/neetcode-submissions) | {r3["desc"]} | ★ {r3["stars"]:,} | {r3["lang"]} |
-| [signaldesk-india](https://github.com/{OWNER}/signaldesk-india) | {r4["desc"]} | ★ {r4["stars"]:,} | {r4["lang"]} |
+<img src="./assets/projects.svg" alt="Projects" width="100%"/>
 
 ---
 
