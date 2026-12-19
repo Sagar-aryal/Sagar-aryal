@@ -83,7 +83,13 @@ def http_post(url, data, headers=None):
 
 # ============ DATA FETCHING ============
 def fetch_user():
-    return http_get(f"{API_BASE}/users/{OWNER}")
+    user = http_get(f"{API_BASE}/users/{OWNER}")
+    if user:
+        user["name"] = user.get("name") or ""
+        user["location"] = user.get("location") or ""
+        user["company"] = user.get("company") or ""
+        user["bio"] = user.get("bio") or ""
+    return user
 
 def fetch_repos():
     repos = []
@@ -92,6 +98,9 @@ def fetch_repos():
         data = http_get(f"{API_BASE}/users/{OWNER}/repos?per_page=100&page={page}&sort=updated")
         if not data:
             break
+        for r in data:
+            r["description"] = r.get("description") or ""
+            r["language"] = r.get("language") or ""
         repos.extend(data)
         if len(data) < 100:
             break
@@ -350,7 +359,7 @@ def generate_room_svg(user, repos, commits, langs):
 </svg>'''
 
 def generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_streak):
-    bio = user.get("bio", "Full-stack developer • ML enthusiast • Open source contributor") if user else "Full-stack developer • ML enthusiast • Open source contributor"
+    bio = (user.get("bio") or "") if user else ""
     avatar_svg = identicon_svg(OWNER, 96)
     
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" style="background:{BG_DARK}">
@@ -370,7 +379,7 @@ def generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_s
     {avatar_svg}
   </g>
   <!-- Bio -->
-  <text x="140" y="85" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{(bio or 'CS & Engineering | Building Real-World Systems')[:80]}</text>
+  <text x="140" y="85" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[:80]}</text>
   <text x="140" y="105" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[80:160] if len(bio) > 80 else ''}</text>
   <!-- Metrics bar -->
   <g transform="translate(20, 140)">
@@ -404,11 +413,12 @@ def generate_projects_svg(repos):
         if name in repo_map:
             r = repo_map[name]
             langs = fetch_repo_langs(name)
-            top_lang = max(langs.items(), key=lambda x: x[1])[0] if langs else r.get("language", "Unknown")
+            top_lang = max(langs.items(), key=lambda x: x[1])[0] if langs else (r.get("language") or "Python")
             lang_color = LANG_COLORS.get(top_lang, ACCENT_BLUE)
+            desc = r.get("description") or ""
             featured.append({
                 "name": name,
-                "desc": r.get("description", "No description")[:60],
+                "desc": desc[:60],
                 "stars": r.get("stargazers_count", 0),
                 "lang": top_lang,
                 "lang_color": lang_color,
@@ -495,7 +505,8 @@ def generate_activity_svg(contrib_data, current_streak, best_streak, this_year):
             except:
                 pass
     
-    day_texts = ''.join(f'<text x="8" y="{60 + d*12 + 7}" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="end">{day_labels[i]}</text>' for i, d in enumerate([0, 2, 4]) for day_labels in [['Mon', 'Wed', 'Fri']])
+    day_labels = ['Mon', 'Wed', 'Fri']
+    day_texts = ''.join(f'<text x="8" y="{60 + d*12 + 7}" font-family="monospace" font-size="9" fill="{FG_MUTED}" text-anchor="end">{day_labels[i]}</text>' for i, d in enumerate([0, 2, 4]))
     
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220" style="background:{BG_DARK}">
   <defs>
@@ -554,6 +565,16 @@ def main():
         commits = fallback["commits"]
         contrib_data = fallback["contrib_data"]
     
+    # Ensure fallbacks have empty strings for nullable fields
+    if user:
+        user["name"] = user.get("name") or ""
+        user["bio"] = user.get("bio") or ""
+        user["location"] = user.get("location") or ""
+        user["company"] = user.get("company") or ""
+    for r in repos:
+        r["description"] = r.get("description") or ""
+        r["language"] = r.get("language") or ""
+    
     current_streak, best_streak, this_year = compute_streaks(contrib_data)
     
     # Aggregate languages
@@ -563,7 +584,9 @@ def main():
             try:
                 langs = fetch_repo_langs(r["name"])
             except:
-                langs = {r.get("language", "Python"): 1000} if r.get("language") else {}
+                langs = {r.get("language", "") or "Python": 1000} if r.get("language") else {}
+            if not langs and r.get("language"):
+                langs = {r["language"]: 1000}
             for lang, bytes_count in langs.items():
                 all_langs[lang] = all_langs.get(lang, 0) + bytes_count
     
@@ -593,6 +616,20 @@ def main():
     
     # Generate README
     repo_map = {r["name"]: r for r in repos}
+    
+    def get_repo_info(name, default_desc):
+        r = repo_map.get(name, {"description": default_desc, "stargazers_count": 0, "language": "Python"})
+        return {
+            "desc": r.get("description", default_desc) or default_desc,
+            "stars": r.get("stargazers_count", 0),
+            "lang": r.get("language") or "Python",
+        }
+    
+    r1 = get_repo_info("kathmandu-road-resilience", "Road resilience modeling for Kathmandu")
+    r2 = get_repo_info("lunar-lander-ppo", "PPO agent for Lunar Lander environment")
+    r3 = get_repo_info("neetcode-submissions", "NeetCode problem solutions")
+    r4 = get_repo_info("signaldesk-india", "India signal desk dashboard")
+    
     readme = f'''# Sagar Aryal
 
 Full-stack developer • ML enthusiast • Open source contributor
@@ -620,10 +657,10 @@ Full-stack developer • ML enthusiast • Open source contributor
 
 | Project | Description | Stars | Language |
 |---------|-------------|-------|----------|
-| [kathmandu-road-resilience](https://github.com/{OWNER}/kathmandu-road-resilience) | Road resilience modeling for Kathmandu | ★ {repo_map.get("kathmandu-road-resilience", {{"stargazers_count": 0}})["stargazers_count"]:,} | Python |
-| [lunar-lander-ppo](https://github.com/{OWNER}/lunar-lander-ppo) | PPO agent for Lunar Lander environment | ★ {repo_map.get("lunar-lander-ppo", {{"stargazers_count": 0}})["stargazers_count"]:,} | Python |
-| [neetcode-submissions](https://github.com/{OWNER}/neetcode-submissions) | NeetCode problem solutions | ★ {repo_map.get("neetcode-submissions", {{"stargazers_count": 0}})["stargazers_count"]:,} | Python |
-| [signaldesk-india](https://github.com/{OWNER}/signaldesk-india) | India signal desk dashboard | ★ {repo_map.get("signaldesk-india", {{"stargazers_count": 0}})["stargazers_count"]:,} | TypeScript |
+| [kathmandu-road-resilience](https://github.com/{OWNER}/kathmandu-road-resilience) | {r1["desc"]} | ★ {r1["stars"]:,} | {r1["lang"]} |
+| [lunar-lander-ppo](https://github.com/{OWNER}/lunar-lander-ppo) | {r2["desc"]} | ★ {r2["stars"]:,} | {r2["lang"]} |
+| [neetcode-submissions](https://github.com/{OWNER}/neetcode-submissions) | {r3["desc"]} | ★ {r3["stars"]:,} | {r3["lang"]} |
+| [signaldesk-india](https://github.com/{OWNER}/signaldesk-india) | {r4["desc"]} | ★ {r4["stars"]:,} | {r4["lang"]} |
 
 ---
 
