@@ -70,9 +70,5 @@ I am always open to discussing innovative projects, corporate opportunities, or 
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Sagar-aryal&theme=highcontrast" alt="GitHub Streak" />
 </p>
 
-<p align="left">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Sagar-aryal&bg_color=102216&color=11d452&line=11d452&point=11d452&area=true&hide_border=true" alt="Activity Graph" />
-</p>
-
 ---
-Built with [GPRM](https://gprm.bhalli.dev)
+
