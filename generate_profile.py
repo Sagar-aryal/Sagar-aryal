@@ -370,7 +370,7 @@ def generate_about_stats_svg(user, total_commits, total_prs, total_stars, best_s
     {avatar_svg}
   </g>
   <!-- Bio -->
-  <text x="140" y="85" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[:80]}</text>
+  <text x="140" y="85" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{(bio or 'CS & Engineering | Building Real-World Systems')[:80]}</text>
   <text x="140" y="105" font-family="monospace" font-size="13" fill="{FG_PRIMARY}" width="540">{bio[80:160] if len(bio) > 80 else ''}</text>
   <!-- Metrics bar -->
   <g transform="translate(20, 140)">
