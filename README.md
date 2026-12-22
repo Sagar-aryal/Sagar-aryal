@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Sagar Aryal</h1>
-<h3 align="center">Full-stack developer , ML enthusiast ,Open source contributor</h3>
+<h3 align="center">Full-Stack Developer • ML & RL Enthusiast • Competitive Programmer</h3>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Website-102216?style=for-the-badge&logo=aboutdotme&logoColor=11d452"/>(https://Sagar-aryal.github.io)
